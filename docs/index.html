@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Dev Job Radar — Verified Tech Roles at 8:00 AM IST</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --green: #34d399;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(52, 211, 153, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 65ch;
+      margin: 0 0 36px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h2 {
+      font-size: 15px;
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .signup-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .signup-box h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+    .signup-box p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    input[type="email"] {
+      flex: 1 1 260px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #030712;
+      color: var(--text);
+      font-size: 15px;
+    }
+    input[type="email"]:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    button {
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent-strong);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) {
+      background: var(--accent);
+      color: #0b1120;
+    }
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .note.success { color: var(--green); }
+    .note.error { color: var(--red); }
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">● Automated Daily Digest · 8:00 AM IST</span>
+    <h1>Daily Dev Job Radar</h1>
+    <p class="subtitle">
+      Noise-free, entry-level Backend, Full-Stack, Software, DevOps, and AI/ML roles across
+      Hyderabad, Bengaluru, Chennai, and Remote — scraped, scam-filtered, and scored every morning.
+    </p>
+
+    <section class="grid" aria-label="Job sources">
+      <article class="card">
+        <h2>01 / LinkedIn Guest</h2>
+        <p>Fresh 24-hour listings across target roles and Indian tech hubs using logged-out search.</p>
+      </article>
+      <article class="card">
+        <h2>02 / Telegram Channels</h2>
+        <p>Public developer job channels parsed directly for direct apply links and hiring posts.</p>
+      </article>
+      <article class="card">
+        <h2>03 / Startup ATS Boards</h2>
+        <p>Direct public JSON feeds from Greenhouse, Lever, and Ashby filtered for India &amp; Remote.</p>
+      </article>
+      <article class="card">
+        <h2>04 / Startup Sites</h2>
+        <p>Optional Wellfound, YC Work at a Startup, and HiringCafe feeds with two-stage scam filtering.</p>
+      </article>
+    </section>
+
+    <section class="signup-box" aria-label="Subscribe">
+      <h2>Subscribe for Free</h2>
+      <p>
+        Enter your email to receive the daily 8:00 AM IST digest. No spam, no "pay after placement"
+        traps, and one-click unsubscribe anytime.
+      </p>
+
+      <form
+        id="radar-signup-form"
+        action="https://ae798856.sibforms.com/serve/MUIFAKvovbS50APcgtM68izqrRRKJScnKAKyKf-q4Lmr8IsWhuu9hMnIYZEv4Q-8Oi_DvK_GumeUjsPXzDYdlIth3A6ZqNapu7YVoNyOJEljJNiS0RqOU307aRBPjdZ3bUNln20HEm5UFHEwLfuFzf6gsgoy_ksk6z-Cx30-31hmZahxKhSeR3AuLI4DQc40LH8qIciNszUFmJ-G4A=="
+        method="POST"
+      >
+        <div class="form-row">
+          <label for="subscriber-email" style="position:absolute;left:-9999px;">Email address</label>
+          <input
+            id="subscriber-email"
+            name="EMAIL"
+            type="email"
+            required
+            placeholder="you@example.com"
+            autocomplete="email"
+          >
+          <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" class="hp-field">
+          <input type="hidden" name="locale" value="en">
+          <button id="radar-submit-btn" type="submit">Join Daily Radar</button>
+        </div>
+        <p id="signup-status" class="note" role="status" aria-live="polite">
+          Delivered every morning at 8:00 AM IST via Brevo. Unsubscribe anytime.
+        </p>
+      </form>
+    </section>
+
+    <footer>
+      Open-source pipeline powered by GitHub Actions, <code>collectors/</code>, Gemini structured filtering, and Brevo.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById("radar-signup-form");
+      const emailInput = document.getElementById("subscriber-email");
+      const submitBtn = document.getElementById("radar-submit-btn");
+      const statusEl = document.getElementById("signup-status");
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const email = emailInput.value.trim();
+        if (!email) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Subscribing...";
+        statusEl.className = "note";
+        statusEl.textContent = "Adding your email to Daily Dev Job Radar...";
+
+        const formData = new URLSearchParams();
+        formData.append("EMAIL", email);
+        formData.append("email_address_check", "");
+        formData.append("locale", "en");
+
+        try {
+          await fetch(form.action, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: formData.toString()
+          });
+
+          statusEl.className = "note success";
+          statusEl.textContent = "Subscribed " + email + " to Daily Dev Job Radar.";
+          form.reset();
+        } catch (err) {
+          statusEl.className = "note error";
+          statusEl.textContent = "Could not complete signup automatically. Please try again.";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Join Daily Radar";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

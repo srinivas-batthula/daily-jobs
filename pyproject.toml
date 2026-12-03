@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daily-jobs"
+version = "0.1.0"
+description = "Phase 1 Daily Job Radar: multi-source scraper, deduplicator, Gemini scorer, and digest notifier."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0",
+    "beautifulsoup4>=4.12.0",
+    "python-jobspy>=1.1.0",
+    "google-genai>=1.0.0",
+    "pydantic>=2.7.0",
+    "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+daily-jobs = "main:main"
+
+[tool.setuptools]
+py-modules = ["main", "mailer"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["collectors*", "daily_jobs*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

@@ -1,0 +1,116 @@
+# Daily Job Radar Configuration (Phase 1)
+
+target_roles:
+  - Backend Engineer
+  - Full Stack Engineer
+  - AI Engineer
+  - Software Engineer
+  - DevOps Engineer
+
+locations:
+  - Hyderabad
+  - Remote
+  - Bengaluru
+  - Chennai
+
+candidate:
+  name: Srinivas Batthula
+  email: srinivasbatthula05.official@gmail.com
+  current_location: Hyderabad, India
+  links:
+    github: https://github.com/srinivas-batthula
+    linkedin: https://linkedin.com/in/srinivas-batthula
+    portfolio: https://srinivas-batthula.me
+  experience_level: Entry-Level / 2027 New Grad / Intern (0-1 years)
+  summary: >-
+    Full Stack Developer and Open Source Contributor with hands-on experience
+    developing scalable web applications and developer tools using modern
+    JavaScript technologies, MERN stack, FastAPI, REST APIs, and RAG/LLM
+    pipelines. Familiar with DevOps workflows and cloud-native practices
+    including Docker, GitHub Actions CI/CD, AWS (EC2, S3, IAM), monitoring,
+    and automation.
+  education:
+    - degree: B.Tech in Computer Science and Engineering
+      institution: Sreenidhi Institute of Science and Technology, Hyderabad
+      duration: 2023 - 2027
+      graduation_year: 2027
+      cgpa: 7.5
+  skills:
+    languages:
+      - Java
+      - JavaScript
+      - TypeScript
+      - Python
+    frameworks_and_libraries:
+      - Next.js
+      - Node.js
+      - Express.js
+      - FastAPI
+      - Socket.IO
+      - LangChain
+    databases:
+      - MongoDB
+      - SQL
+      - PostgreSQL
+      - Qdrant
+      - Redis
+    devops_and_cloud:
+      - Git
+      - Linux
+      - Shell Scripting
+      - Docker
+      - GitHub Actions
+      - AWS (EC2, S3, IAM)
+    other:
+      - Data Structures & Algorithms
+      - REST APIs
+      - Retrieval-Augmented Generation (RAG)
+      - OCR Pipelines
+      - JWT & Personal Access Token Auth
+  projects:
+    - name: MedMemory – AI-Powered Personal Medical Memory
+      tech_stack: [FastAPI, PostgreSQL, Qdrant, LangChain, Ollama, Docker]
+      highlights:
+        - Automated OCR pipeline with FastAPI and LangChain to extract and organize medical documents
+        - RAG-based AI assistant using Qdrant Vector DB and Ollama LLMs for natural-language queries
+        - Containerized backend services with Docker and scalable REST APIs
+    - name: SnipZen – VSCode Snippet Sync Platform
+      tech_stack: [VSCode-API, Next.js, MongoDB, TypeScript]
+      highlights:
+        - VSCode extension + web platform for managing, syncing, and reusing code snippets
+        - Secure JWT and Personal Access Token authentication
+        - Environment-snapshot sharing and multi-filter search
+    - name: Placement-Focused LMS Platform (1st Place – Srishti Hackathon 2025, SNIST)
+      tech_stack: [FastAPI, Python]
+      highlights:
+        - FastAPI core backend features including JD Skill Extractor, Learning Path Generator, and ATS-style Resume Analyzer
+  certifications:
+    - AWS Cloud Essentials (Training Badge) – AWS
+    - Backend and APIs – freeCodeCamp
+    - Java (Basic) – HackerRank
+
+# Public Telegram channel usernames (without leading '@').
+# Replace or expand these examples with the public job channels you follow.
+telegram_channels:
+  - techjobs_india
+  - offcampus_jobs_india
+  - fresher_jobs_india
+
+# Company ATS board configurations.
+# Supported types: greenhouse | lever | ashby
+# Replace or expand these sample entries with your target companies and verified slugs.
+ats_boards:
+  - type: greenhouse
+    company_name: Example Greenhouse Company
+    slug: example-greenhouse-slug
+  - type: lever
+    company_name: Example Lever Company
+    slug: example-lever-slug
+  - type: ashby
+    company_name: Example Ashby Company
+    slug: example-ashby-slug
+
+scoring:
+  min_match_score: 70
+  gemini_model: gemini-3.5-flash-lite
+  max_experience_years: 2
