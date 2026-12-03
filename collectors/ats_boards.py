@@ -13,13 +13,14 @@ import httpx
 from collectors.common import (
     DEFAULT_ATS_LOCATION_KEYWORDS,
     JobDict,
+    classify_http_error,
     clean_text,
-    deduplicate_jobs,
     epoch_ms_to_iso,
     load_config_dict,
     matches_location_keywords,
     normalize_job,
     request_with_retries,
+    select_recent_jobs,
     strip_html,
 )
 
@@ -175,7 +176,13 @@ def collect_ats_boards(
                 payload = response.json()
                 parsed = parser(company, slug, payload)
             except Exception as exc:
-                logger.warning("Failed to collect %s board %s (%s): %s", board_type, company, slug, exc)
+                logger.warning(
+                    "Skipping %s board %s (%s): %s",
+                    board_type,
+                    company,
+                    slug,
+                    classify_http_error(exc),
+                )
                 continue
 
             for job in parsed:
@@ -185,4 +192,4 @@ def collect_ats_boards(
         if owns_client:
             active_client.close()
 
-    return deduplicate_jobs(collected)
+    return select_recent_jobs(collected)

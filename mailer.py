@@ -203,7 +203,64 @@ def group_jobs_by_domain(jobs: Sequence[dict[str, Any]]) -> dict[str, list[dict[
     return dict(grouped)
 
 
-def format_digest_html(jobs: Sequence[dict[str, Any]], *, unsubscribe_url: str = "") -> str:
+def _render_watchdog_banner_html(source_health: dict[str, dict[str, int]] | None) -> str:
+    if not source_health:
+        return ""
+    failing = [
+        (src, int(metrics.get("consecutive_zeros", 0)))
+        for src, metrics in source_health.items()
+        if int(metrics.get("consecutive_zeros", 0)) >= 2
+    ]
+    if not failing:
+        return ""
+    details = ", ".join(f"<strong>{html.escape(src)}</strong> ({zeros} runs)" for src, zeros in failing)
+    return (
+        "<div style=\"background:#fef3c7;border:1px solid #f59e0b;color:#92400e;"
+        "padding:12px 16px;border-radius:8px;margin:16px 0;font-size:13px;\">"
+        f"<strong>Scraper Watchdog Warning:</strong> 0 raw jobs returned for 2+ consecutive runs from: {details}. "
+        "Check for HTML/API changes, rate limits, or expired sessions."
+        "</div>"
+    )
+
+
+def _render_source_health_html(source_health: dict[str, dict[str, int]] | None) -> str:
+    if not source_health:
+        return ""
+    rows_html: list[str] = []
+    for src, metrics in source_health.items():
+        zeros = int(metrics.get("consecutive_zeros", 0))
+        zero_style = "color:#b91c1c;font-weight:600;" if zeros >= 2 else "color:#475569;"
+        rows_html.append(
+            "<tr>"
+            f"<td style=\"padding:6px 10px;border-bottom:1px solid #e2e8f0;\"><code>{html.escape(src)}</code></td>"
+            f"<td style=\"padding:6px 10px;border-bottom:1px solid #e2e8f0;text-align:right;\">{int(metrics.get('raw', 0))}</td>"
+            f"<td style=\"padding:6px 10px;border-bottom:1px solid #e2e8f0;text-align:right;\">{int(metrics.get('stage1_accepted', 0))}</td>"
+            f"<td style=\"padding:6px 10px;border-bottom:1px solid #e2e8f0;text-align:right;\">{int(metrics.get('passing', 0))}</td>"
+            f"<td style=\"padding:6px 10px;border-bottom:1px solid #e2e8f0;text-align:right;{zero_style}\">{zeros}</td>"
+            "</tr>"
+        )
+    return (
+        "<div style=\"margin-top:24px;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:14px 16px;\">"
+        "<h3 style=\"margin:0 0 10px 0;font-size:14px;color:#0f172a;\">Source Health Summary</h3>"
+        "<table style=\"width:100%;border-collapse:collapse;font-size:12px;color:#334155;\">"
+        "<thead><tr style=\"background:#f1f5f9;text-align:left;\">"
+        "<th style=\"padding:6px 10px;\">Source</th>"
+        "<th style=\"padding:6px 10px;text-align:right;\">Raw</th>"
+        "<th style=\"padding:6px 10px;text-align:right;\">Stage 1</th>"
+        "<th style=\"padding:6px 10px;text-align:right;\">Passing</th>"
+        "<th style=\"padding:6px 10px;text-align:right;\">Consec. 0s</th>"
+        "</tr></thead>"
+        f"<tbody>{''.join(rows_html)}</tbody>"
+        "</table></div>"
+    )
+
+
+def format_digest_html(
+    jobs: Sequence[dict[str, Any]],
+    *,
+    unsubscribe_url: str = "",
+    source_health: dict[str, dict[str, int]] | None = None,
+) -> str:
     """Format approved jobs grouped by domain/source into a responsive HTML email."""
     grouped = group_jobs_by_domain(jobs)
     sections_html: list[str] = []
@@ -252,19 +309,34 @@ def format_digest_html(jobs: Sequence[dict[str, Any]], *, unsubscribe_url: str =
         f"<h1 style=\"margin:0;font-size:20px;\">Daily Dev Job Radar &mdash; {date.today().isoformat()}</h1>"
         f"<p style=\"margin:6px 0 0 0;font-size:13px;color:#cbd5e1;\">{len(jobs)} verified, entry-level role(s) matched your profile today.</p>"
         "</div>"
+        + _render_watchdog_banner_html(source_health)
         + "".join(sections_html)
+        + _render_source_health_html(source_health)
         + "<hr style=\"border:none;border-top:1px solid #e2e8f0;margin:24px 0 12px 0;\">"
         + f"<p style=\"font-size:12px;color:#64748b;line-height:1.5;\">{unsub_html}</p>"
         "</div></body></html>"
     )
 
 
-def format_digest_text(jobs: Sequence[dict[str, Any]]) -> str:
+def format_digest_text(
+    jobs: Sequence[dict[str, Any]],
+    *,
+    source_health: dict[str, dict[str, int]] | None = None,
+) -> str:
     """Plain-text fallback for the daily digest email."""
     if not jobs:
         return "No new matching jobs found today."
     grouped = group_jobs_by_domain(jobs)
     lines = [f"Daily Dev Job Radar — {date.today().isoformat()} ({len(jobs)} match(es))", ""]
+    if source_health:
+        failing = [
+            f"{src} ({m.get('consecutive_zeros', 0)} runs)"
+            for src, m in source_health.items()
+            if int(m.get("consecutive_zeros", 0)) >= 2
+        ]
+        if failing:
+            lines.append(f"WARNING - 0 raw jobs for 2+ runs: {', '.join(failing)}")
+            lines.append("")
     for group_name, group_jobs in grouped.items():
         lines.append(f"== {group_name} ==")
         for job in group_jobs:
@@ -276,6 +348,14 @@ def format_digest_text(jobs: Sequence[dict[str, Any]]) -> str:
             if job.get("one_line_summary"):
                 lines.append(f"  {job['one_line_summary']}")
         lines.append("")
+    if source_health:
+        lines.append("Source Health Summary:")
+        for src, m in source_health.items():
+            lines.append(
+                f"  - {src}: raw={m.get('raw', 0)}, stage1={m.get('stage1_accepted', 0)}, "
+                f"passing={m.get('passing', 0)}, consec_zeros={m.get('consecutive_zeros', 0)}"
+            )
+        lines.append("")
     lines.append("To unsubscribe, reply to this email or remove your address from the subscriber list.")
     return "\n".join(lines)
 
@@ -284,6 +364,7 @@ def send_daily_digest(
     jobs: Sequence[dict[str, Any]],
     *,
     subscribers: Sequence[str] | None = None,
+    source_health: dict[str, dict[str, int]] | None = None,
     brevo_api_key: str | None = None,
     sender_email: str | None = None,
     sender_name: str = "Daily Dev Job Radar",
@@ -340,8 +421,8 @@ def send_daily_digest(
             recipients = recipients[:max_daily_emails]
 
         subject = f"Daily Dev Job Radar: {len(jobs)} Match(es) ({date.today().isoformat()})"
-        html_body = format_digest_html(jobs)
-        text_body = format_digest_text(jobs)
+        html_body = format_digest_html(jobs, source_health=source_health)
+        text_body = format_digest_text(jobs, source_health=source_health)
         headers = {
             "api-key": resolved_key,
             "Content-Type": "application/json",

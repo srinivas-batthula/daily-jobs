@@ -6,7 +6,7 @@ import argparse
 import logging
 from pathlib import Path
 
-from collectors import collect_all
+from collectors import collect_all_with_stats
 from daily_jobs.config import load_config
 from daily_jobs.processor import JobProcessor
 from mailer import format_digest_text, send_daily_digest
@@ -34,14 +34,11 @@ def run_pipeline(
     env_path: str | Path = ".env",
     dry_run: bool = False,
 ) -> int:
-    """Execute one collect -> pre-filter -> Gemini judge -> Brevo delivery cycle."""
+    """Execute one collect -> pre-filter -> Gemini judge -> URL verify -> Brevo delivery cycle."""
     load_config(config_path)
 
-    discovered = collect_all(config_path)
-    logger.info("Collected %d total job(s) across all sources.", len(discovered))
-    if not discovered:
-        print("No jobs collected.")
-        return 0
+    discovered, raw_counts = collect_all_with_stats(config_path)
+    logger.info("Collected %d total job(s) across all sources (raw=%s).", len(discovered), raw_counts)
 
     processor = JobProcessor(
         config=config_path,
@@ -49,13 +46,21 @@ def run_pipeline(
         dotenv_path=env_path,
     )
     approved = processor.process(discovered, save_seen=not dry_run)
+    source_health = processor.store.update_source_health(
+        raw_counts,
+        processor.last_stage1_counts,
+        processor.last_passing_counts,
+    )
+    if not dry_run:
+        processor.store.save()
+
     logger.info("Approved %d legitimate matching job(s).", len(approved))
 
     if dry_run:
-        print(format_digest_text(approved))
+        print(format_digest_text(approved, source_health=source_health))
         return 0
 
-    sent_count = send_daily_digest(approved, dotenv_path=env_path)
+    sent_count = send_daily_digest(approved, source_health=source_health, dotenv_path=env_path)
     logger.info("Pipeline complete: %d approved job(s), %d email(s) sent.", len(approved), sent_count)
     return 0
 

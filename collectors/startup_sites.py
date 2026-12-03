@@ -13,12 +13,13 @@ import httpx
 
 from collectors.common import (
     JobDict,
+    classify_http_error,
     clean_text,
-    deduplicate_jobs,
     get_env_var,
     load_config_dict,
     normalize_job,
     request_with_retries,
+    select_recent_jobs,
     strip_html,
 )
 
@@ -122,7 +123,7 @@ class StartupSiteCollector:
             active_client,
             "POST",
             endpoint,
-            params={"token": self.apify_token},
+            headers={"Authorization": f"Bearer {self.apify_token}"},
             json={"roles": roles, "locations": locations},
             max_retries=self.max_retries,
             backoff_base=self.backoff_base,
@@ -147,12 +148,17 @@ class StartupSiteCollector:
         *,
         sites: list[str] | None = None,
     ) -> list[JobDict]:
-        """Collect postings across startup sites, returning [] gracefully if APIFY_TOKEN is unset."""
+        """Collect postings across startup sites, returning [] gracefully if disabled or unconfigured."""
+        cfg = load_config_dict(config)
+        startup_cfg = cfg.get("startup_sites") if isinstance(cfg.get("startup_sites"), dict) else {}
+        if not bool(startup_cfg.get("enabled", False)):
+            logger.info("Startup site collectors are disabled in config; skipping.")
+            return []
+
         if not self.is_configured():
             logger.info("APIFY_TOKEN is not set; skipping startup site collectors.")
             return []
 
-        cfg = load_config_dict(config)
         roles = [clean_text(r) for r in cfg.get("target_roles", []) if clean_text(r)]
         locations = [clean_text(loc) for loc in cfg.get("locations", []) if clean_text(loc)]
         selected_sites = sites or list(STARTUP_SITES.keys())
@@ -176,13 +182,13 @@ class StartupSiteCollector:
                         )
                     )
                 except Exception as exc:
-                    logger.warning("Startup site %s failed: %s", site_key, exc)
+                    logger.warning("Skipping startup site %s: %s", site_key, classify_http_error(exc))
                     continue
         finally:
             if owns_client:
                 active_client.close()
 
-        return deduplicate_jobs(collected)
+        return select_recent_jobs(collected)
 
 
 def collect_startup_sites(

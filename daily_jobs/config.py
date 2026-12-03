@@ -94,8 +94,27 @@ class ScoringConfig(BaseModel):
     """Thresholds and model parameters for job relevance scoring."""
 
     min_match_score: int = Field(default=70, ge=0, le=100)
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
+    fallback_models: list[str] = Field(
+        default_factory=lambda: ["gemini-2.5-flash"]
+    )
     max_experience_years: int = Field(default=2, ge=0)
+
+
+class LinkedInConfig(BaseModel):
+    """Settings for the LinkedIn guest-listing collector."""
+
+    enabled: bool = True
+    max_queries: int = Field(default=2, ge=1)
+    max_429_errors: int = Field(default=1, ge=1)
+    delay_min_seconds: float = Field(default=1.5, ge=0.0)
+    delay_max_seconds: float = Field(default=3.0, ge=0.0)
+
+
+class StartupSitesConfig(BaseModel):
+    """Settings for Apify-backed startup job site collectors."""
+
+    enabled: bool = False
 
 
 class AppConfig(BaseModel):
@@ -106,7 +125,9 @@ class AppConfig(BaseModel):
     candidate: CandidateProfile
     telegram_channels: list[str] = Field(default_factory=list)
     ats_boards: list[ATSBoardConfig] = Field(default_factory=list)
+    startup_sites: StartupSitesConfig = Field(default_factory=StartupSitesConfig)
     scoring: ScoringConfig = Field(default_factory=ScoringConfig)
+    linkedin: LinkedInConfig = Field(default_factory=LinkedInConfig)
 
     @field_validator("telegram_channels")
     @classmethod

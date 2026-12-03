@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from collectors.ats_boards import collect_ats_boards
-from collectors.common import JobDict, deduplicate_jobs, load_config_dict
+from collectors.common import JobDict, load_config_dict, select_recent_jobs
 from collectors.linkedin import collect_linkedin
 from collectors.startup_sites import StartupSiteCollector, collect_startup_sites
 from collectors.telegram_public import collect_telegram_public
@@ -18,6 +18,7 @@ __all__ = [
     "JobDict",
     "StartupSiteCollector",
     "collect_all",
+    "collect_all_with_stats",
     "collect_ats_boards",
     "collect_linkedin",
     "collect_startup_sites",
@@ -25,24 +26,64 @@ __all__ = [
 ]
 
 
-def collect_all(config: dict[str, Any] | str | Path = "config.yaml") -> list[JobDict]:
-    """Run every enabled collector with per-source fault isolation and deduplicate results."""
+def collect_all_with_stats(
+    config: dict[str, Any] | str | Path = "config.yaml",
+) -> tuple[list[JobDict], dict[str, int]]:
+    """Run every enabled collector with per-source fault isolation and return (jobs, raw_counts)."""
     cfg = load_config_dict(config)
     all_jobs: list[JobDict] = []
+    raw_counts: dict[str, int] = {}
 
-    runners = (
-        ("ats_boards", collect_ats_boards),
-        ("telegram_public", collect_telegram_public),
-        ("linkedin", collect_linkedin),
-        ("startup_sites", collect_startup_sites),
-    )
-
-    for name, fn in runners:
+    if cfg.get("ats_boards"):
         try:
-            jobs = fn(cfg)
-            logger.info("Collector %s returned %d job(s).", name, len(jobs))
+            jobs = collect_ats_boards(cfg)
+            raw_counts["ats"] = len(jobs)
+            logger.info("Collector ats_boards returned %d job(s).", len(jobs))
             all_jobs.extend(jobs)
         except Exception as exc:
-            logger.warning("Collector %s failed unexpectedly: %s", name, exc)
+            raw_counts["ats"] = 0
+            logger.warning("Collector ats_boards failed unexpectedly: %s", exc)
 
-    return deduplicate_jobs(all_jobs)
+    if cfg.get("telegram_channels"):
+        try:
+            jobs = collect_telegram_public(cfg)
+            raw_counts["telegram"] = len(jobs)
+            logger.info("Collector telegram_public returned %d job(s).", len(jobs))
+            all_jobs.extend(jobs)
+        except Exception as exc:
+            raw_counts["telegram"] = 0
+            logger.warning("Collector telegram_public failed unexpectedly: %s", exc)
+
+    linkedin_cfg = cfg.get("linkedin") if isinstance(cfg.get("linkedin"), dict) else {}
+    if linkedin_cfg.get("enabled", True) is not False:
+        try:
+            jobs = collect_linkedin(cfg)
+            raw_counts["linkedin"] = len(jobs)
+            logger.info("Collector linkedin returned %d job(s).", len(jobs))
+            all_jobs.extend(jobs)
+        except Exception as exc:
+            raw_counts["linkedin"] = 0
+            logger.warning("Collector linkedin failed unexpectedly: %s", exc)
+
+    startup_cfg = cfg.get("startup_sites") if isinstance(cfg.get("startup_sites"), dict) else {}
+    if bool(startup_cfg.get("enabled", False)):
+        try:
+            jobs = collect_startup_sites(cfg)
+            raw_counts["wellfound"] = sum(1 for j in jobs if j.get("source") == "startup:wellfound")
+            raw_counts["yc"] = sum(1 for j in jobs if j.get("source") == "startup:yc_work_at_a_startup")
+            raw_counts["hiringcafe"] = sum(1 for j in jobs if j.get("source") == "startup:hiringcafe")
+            logger.info("Collector startup_sites returned %d job(s).", len(jobs))
+            all_jobs.extend(jobs)
+        except Exception as exc:
+            raw_counts.setdefault("wellfound", 0)
+            raw_counts.setdefault("yc", 0)
+            raw_counts.setdefault("hiringcafe", 0)
+            logger.warning("Collector startup_sites failed unexpectedly: %s", exc)
+
+    return select_recent_jobs(all_jobs), raw_counts
+
+
+def collect_all(config: dict[str, Any] | str | Path = "config.yaml") -> list[JobDict]:
+    """Run every enabled collector with per-source fault isolation and deduplicate results."""
+    jobs, _ = collect_all_with_stats(config)
+    return jobs

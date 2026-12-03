@@ -48,7 +48,7 @@ def test_linkedin_collector_isolates_query_errors_and_normalizes() -> None:
     def fake_scrape_jobs(**kwargs: Any) -> _FakeDataFrame:
         calls.append(kwargs)
         if kwargs["location"] == "Hyderabad":
-            raise RuntimeError("transient rate limit")
+            raise RuntimeError("transient network timeout")
         return _FakeDataFrame(
             [
                 {
@@ -90,6 +90,90 @@ def test_linkedin_collector_isolates_query_errors_and_normalizes() -> None:
     assert all(c["hours_old"] == 24 and c["site_name"] == ["linkedin"] for c in calls)
     # 2 attempts for Hyderabad (1 initial + 1 retry), 1 attempt for Bengaluru
     assert len(calls) == 3
+
+
+def test_linkedin_collector_aborts_early_on_429_and_respects_enabled_flag() -> None:
+    disabled_calls: list[dict[str, Any]] = []
+    assert (
+        collect_linkedin(
+            {
+                "target_roles": ["Backend Engineer"],
+                "locations": ["Hyderabad"],
+                "linkedin": {"enabled": False, "max_429_errors": 2},
+            },
+            scrape_fn=lambda **kw: disabled_calls.append(kw),
+        )
+        == []
+    )
+    assert disabled_calls == []
+
+    calls: list[tuple[str, str]] = []
+    sleeps: list[float] = []
+
+    def fake_429_scrape(**kwargs: Any) -> _FakeDataFrame:
+        role = kwargs["search_term"]
+        loc = kwargs["location"]
+        calls.append((role, loc))
+        if role == "Backend Engineer" and loc == "Hyderabad":
+            return _FakeDataFrame(
+                [
+                    {
+                        "id": "li-keep",
+                        "title": "Backend Engineer",
+                        "company": "KeepCo",
+                        "location": "Hyderabad",
+                        "job_url": "https://www.linkedin.com/jobs/view/keep",
+                    }
+                ]
+            )
+        raise RuntimeError("429 Client Error: Too Many Requests")
+
+    cfg = {
+        "target_roles": ["Backend Engineer", "AI Engineer"],
+        "locations": ["Hyderabad", "Bengaluru", "Chennai"],
+        "linkedin": {"enabled": True, "max_queries": 6, "max_429_errors": 2},
+    }
+
+    jobs = collect_linkedin(
+        cfg,
+        delay_range=(0.0, 0.0),
+        max_retries=2,
+        backoff_base=10.0,
+        sleep_fn=sleeps.append,
+        scrape_fn=fake_429_scrape,
+    )
+
+    # Query 1 succeeds (1 job), Query 2 & 3 hit 429 (max_429_errors=2) and abort remaining 3 queries immediately
+    assert len(jobs) == 1
+    assert jobs[0]["title"] == "Backend Engineer"
+    assert len(calls) == 3
+    assert sleeps == []
+
+
+def test_linkedin_collector_aborts_on_logged_429_from_jobspy() -> None:
+    import logging
+
+    logged_calls: list[tuple[str, str]] = []
+    jobspy_logger = logging.getLogger("jobspy.linkedin")
+
+    def fake_logged_429(**kwargs: Any) -> _FakeDataFrame:
+        logged_calls.append((kwargs["search_term"], kwargs["location"]))
+        jobspy_logger.error("response status code 429 (blocked: use a proxy)")
+        return _FakeDataFrame([])
+
+    jobs = collect_linkedin(
+        {
+            "target_roles": ["Backend Engineer", "AI Engineer"],
+            "locations": ["Hyderabad", "Bengaluru"],
+            "linkedin": {"enabled": True, "max_429_errors": 2},
+        },
+        delay_range=(0.0, 0.0),
+        sleep_fn=lambda _: None,
+        scrape_fn=fake_logged_429,
+    )
+
+    assert jobs == []
+    assert len(logged_calls) == 2
 
 
 def test_telegram_public_collector_retries_and_extracts_links() -> None:
@@ -144,7 +228,7 @@ def test_ats_boards_collector_filters_locations_across_providers() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.headers["User-Agent"] in USER_AGENTS
         url_str = str(request.url)
-        if "greenhouse.io" in url_str:
+        if "boards/gh/jobs" in url_str:
             return httpx.Response(
                 200,
                 json={
@@ -220,26 +304,43 @@ def test_ats_boards_collector_filters_locations_across_providers() -> None:
     assert len(jobs) == 3
     for job in jobs:
         assert set(job.keys()) == EXPECTED_KEYS
-    assert [j["title"] for j in jobs] == [
+    by_title = {j["title"]: j for j in jobs}
+    assert set(by_title.keys()) == {
         "Software Engineer",
         "Full Stack Engineer",
         "AI Engineer",
-    ]
-    assert jobs[0]["description"] == "Build APIs"
-    assert jobs[2]["location"] == "Anywhere (Remote)"
+    }
+    assert by_title["Software Engineer"]["description"] == "Build APIs"
+    assert by_title["AI Engineer"]["location"] == "Anywhere (Remote)"
 
 
 def test_startup_sites_returns_empty_without_token_and_normalizes_with_token(
     monkeypatch: Any,
 ) -> None:
     monkeypatch.delenv("APIFY_TOKEN", raising=False)
-    cfg = {"target_roles": ["AI Engineer"], "locations": ["Remote"]}
+    cfg = {
+        "target_roles": ["AI Engineer"],
+        "locations": ["Remote"],
+        "startup_sites": {"enabled": True},
+    }
 
     assert collect_startup_sites(cfg, apify_token="") == []
+    assert (
+        collect_startup_sites(
+            {
+                "target_roles": ["AI Engineer"],
+                "locations": ["Remote"],
+                "startup_sites": {"enabled": False},
+            },
+            apify_token="apify-test-token",
+        )
+        == []
+    )
 
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.headers["User-Agent"] in USER_AGENTS
-        assert request.url.params["token"] == "apify-test-token"
+        assert request.headers["Authorization"] == "Bearer apify-test-token"
+        assert "token" not in request.url.params
         body = json.loads(request.content.decode("utf-8"))
         assert body["roles"] == ["AI Engineer"]
 
@@ -274,3 +375,35 @@ def test_startup_sites_returns_empty_without_token_and_normalizes_with_token(
     assert set(jobs[0].keys()) == EXPECTED_KEYS
     assert jobs[0]["source"] == "startup:wellfound"
     assert jobs[0]["description"] == "FastAPI and RAG"
+
+
+def test_select_recent_jobs_prefers_24h_and_falls_back_when_under_10() -> None:
+    from datetime import datetime, timedelta, timezone
+
+    from collectors.common import normalize_job, select_recent_jobs
+
+    now = datetime(2026, 12, 3, 14, 0, tzinfo=timezone.utc)
+
+    def mk(idx: int, hours_ago: int) -> dict[str, Any]:
+        ts = (now - timedelta(hours=hours_ago)).isoformat()
+        return normalize_job(
+            source="ats:greenhouse:test",
+            external_id=f"id-{idx}",
+            title=f"Role {idx}",
+            company="TestCo",
+            location="Hyderabad",
+            url=f"https://example.com/{idx}",
+            posted_at=ts,
+        )
+
+    # Case 1: >= 10 recent (<=24h) jobs -> exclude >24h jobs
+    ten_recent = [mk(i, hours_ago=i) for i in range(10)]
+    two_old = [mk(100, hours_ago=36), mk(101, hours_ago=72)]
+    selected_enough = select_recent_jobs(ten_recent + two_old, now=now)
+    assert len(selected_enough) == 10
+    assert all(j["title"] not in {"Role 100", "Role 101"} for j in selected_enough)
+
+    # Case 2: < 10 recent (<=24h) jobs -> include >24h jobs sorted newest-first
+    two_recent = [mk(1, hours_ago=2), mk(2, hours_ago=10)]
+    selected_fallback = select_recent_jobs(two_recent + two_old, now=now)
+    assert [j["title"] for j in selected_fallback] == ["Role 1", "Role 2", "Role 100", "Role 101"]

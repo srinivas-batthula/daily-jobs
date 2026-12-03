@@ -14,11 +14,12 @@ import httpx
 
 from collectors.common import (
     JobDict,
+    classify_http_error,
     clean_text,
-    deduplicate_jobs,
     load_config_dict,
     normalize_job,
     request_with_retries,
+    select_recent_jobs,
 )
 
 logger = logging.getLogger(__name__)
@@ -129,12 +130,15 @@ def collect_telegram_public(
                     backoff_base=backoff_base,
                     sleep_fn=sleep_fn,
                 )
-                collected.extend(_parse_channel_html(channel, response.text, fallback_url=url))
+                parsed = _parse_channel_html(channel, response.text, fallback_url=url)
+                if not parsed:
+                    logger.info("Telegram channel @%s had no public posts (private, empty, or unavailable).", channel)
+                collected.extend(parsed)
             except Exception as exc:
-                logger.warning("Telegram channel @%s failed: %s", channel, exc)
+                logger.warning("Skipping Telegram channel @%s: %s", channel, classify_http_error(exc))
                 continue
     finally:
         if owns_client:
             active_client.close()
 
-    return deduplicate_jobs(collected)
+    return select_recent_jobs(collected)

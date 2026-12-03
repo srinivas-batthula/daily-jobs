@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Sequence
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import logging
 import os
@@ -140,6 +140,10 @@ def normalize_job(
     }
 
 
+DEFAULT_MAX_AGE_HOURS = 24
+DEFAULT_MIN_RECENT_JOBS = 10
+
+
 def deduplicate_jobs(jobs: Sequence[JobDict]) -> list[JobDict]:
     """Preserve order while removing duplicate jobs by id."""
     seen: set[str] = set()
@@ -151,6 +155,73 @@ def deduplicate_jobs(jobs: Sequence[JobDict]) -> list[JobDict]:
         seen.add(jid)
         unique.append(job)
     return unique
+
+
+def parse_posted_at(value: str) -> datetime | None:
+    """Parse an ISO-8601 timestamp, YYYY-MM-DD date, or epoch string into UTC datetime."""
+    text = clean_text(value)
+    if not text:
+        return None
+
+    if text.isdigit():
+        num = float(text)
+        seconds = num / 1000.0 if num > 1e11 else num
+        return datetime.fromtimestamp(seconds, tz=timezone.utc)
+
+    if len(text) == 10 and text[4] == "-" and text[7] == "-":
+        try:
+            dt = datetime.strptime(text, "%Y-%m-%d")
+            return dt.replace(hour=23, minute=59, second=59, tzinfo=timezone.utc)
+        except ValueError:
+            return None
+
+    normalized = text.replace("Z", "+00:00")
+    try:
+        dt = datetime.fromisoformat(normalized)
+    except ValueError:
+        return None
+
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def select_recent_jobs(
+    jobs: Sequence[JobDict],
+    *,
+    max_age_hours: int = DEFAULT_MAX_AGE_HOURS,
+    min_recent_count: int = DEFAULT_MIN_RECENT_JOBS,
+    now: datetime | None = None,
+) -> list[JobDict]:
+    """Keep <=24h jobs; include >24h jobs (newest-first) only when <10 recent jobs exist."""
+    unique_jobs = deduplicate_jobs(jobs)
+    if not unique_jobs:
+        return []
+
+    reference_now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    cutoff = reference_now - timedelta(hours=max_age_hours)
+
+    recent: list[tuple[datetime, JobDict]] = []
+    older: list[tuple[datetime | None, JobDict]] = []
+
+    for job in unique_jobs:
+        posted_dt = parse_posted_at(job.get("posted_at", ""))
+        if posted_dt is not None and posted_dt >= cutoff:
+            recent.append((posted_dt, job))
+        else:
+            older.append((posted_dt, job))
+
+    recent.sort(key=lambda pair: pair[0], reverse=True)
+    recent_jobs = [job for _, job in recent]
+
+    if len(recent_jobs) >= min_recent_count:
+        return recent_jobs
+
+    older.sort(
+        key=lambda pair: (pair[0] is not None, pair[0] or datetime.min.replace(tzinfo=timezone.utc)),
+        reverse=True,
+    )
+    return recent_jobs + [job for _, job in older]
 
 
 def matches_location_keywords(
@@ -252,3 +323,23 @@ def request_with_retries(
 
     assert last_exc is not None
     raise last_exc
+
+
+def classify_http_error(exc: Exception) -> str:
+    """Return a concise, token-safe reason label for HTTP/parsing failures."""
+    if isinstance(exc, httpx.HTTPStatusError):
+        code = exc.response.status_code
+        if code == 404:
+            return "not found (404)"
+        if code in (401, 403):
+            return f"restricted/unauthorized ({code})"
+        if code == 429:
+            return "rate-limited (429)"
+        return f"HTTP {code}"
+    if isinstance(exc, httpx.TimeoutException):
+        return "request timed out"
+    if isinstance(exc, httpx.TransportError):
+        return f"network error ({type(exc).__name__})"
+    if isinstance(exc, ValueError):
+        return "invalid/unexpected response payload"
+    return str(exc)

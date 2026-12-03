@@ -92,25 +92,37 @@ candidate:
 # Public Telegram channel usernames (without leading '@').
 # Replace or expand these examples with the public job channels you follow.
 telegram_channels:
-  - techjobs_india
-  - offcampus_jobs_india
-  - fresher_jobs_india
+  - offcampusjobs4u
+  - job4fresherss
+  - freshershunt
+  - fresheroffcampus
+  - mentorsetu
+  - VamsiBhavaniChannel
 
 # Company ATS board configurations.
 # Supported types: greenhouse | lever | ashby
 # Replace or expand these sample entries with your target companies and verified slugs.
 ats_boards:
   - type: greenhouse
-    company_name: Example Greenhouse Company
-    slug: example-greenhouse-slug
+    company_name: Razorpay
+    slug: razorpaysoftwareprivatelimited
   - type: lever
-    company_name: Example Lever Company
-    slug: example-lever-slug
-  - type: ashby
-    company_name: Example Ashby Company
-    slug: example-ashby-slug
+    company_name: CRED
+    slug: cred
+
+startup_sites:
+  enabled: false
 
 scoring:
   min_match_score: 70
-  gemini_model: gemini-3.5-flash-lite
+  gemini_model: gemini-3.1-flash-lite
+  fallback_models:
+    - gemini-2.5-flash
   max_experience_years: 2
+
+linkedin:
+  enabled: true
+  max_queries: 2
+  max_429_errors: 2
+  delay_min_seconds: 1.5
+  delay_max_seconds: 3.0

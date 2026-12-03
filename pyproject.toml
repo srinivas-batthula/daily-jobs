@@ -30,7 +30,7 @@ py-modules = ["main", "mailer"]
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["collectors*", "daily_jobs*"]
+include = ["collectors*", "daily_jobs*", "utils*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

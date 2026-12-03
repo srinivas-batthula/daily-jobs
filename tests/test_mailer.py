@@ -103,11 +103,17 @@ def test_fetch_subscribers_from_brevo_list_and_fallback() -> None:
 
 
 def test_format_digest_html_groups_by_source_and_includes_unsubscribe_note() -> None:
-    html_body = format_digest_html(_sample_jobs())
+    health = {
+        "linkedin": {"raw": 0, "stage1_accepted": 0, "passing": 0, "consecutive_zeros": 2},
+        "ats": {"raw": 25, "stage1_accepted": 10, "passing": 1, "consecutive_zeros": 0},
+    }
+    html_body = format_digest_html(_sample_jobs(), source_health=health)
     assert "LinkedIn (1)" in html_body
     assert "Company ATS Boards (1)" in html_body
     assert "unsubscribe" in html_body.lower()
     assert "https://careers.acme.com/1" in html_body
+    assert "Scraper Watchdog Warning" in html_body
+    assert "Source Health Summary" in html_body
 
 
 def test_send_daily_digest_skips_empty_and_sends_individualized_emails() -> None:
