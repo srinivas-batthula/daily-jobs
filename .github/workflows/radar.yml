@@ -1,10 +1,15 @@
 name: Daily Dev Job Radar
 
 on:
+  workflow_dispatch:
+    inputs:
+      force_run:
+        description: "Bypass same-day duplicate check"
+        required: false
+        default: "false"
   schedule:
     # 02:30 UTC == 08:00 AM IST daily
     - cron: "30 2 * * *"
-  workflow_dispatch:
 
 permissions:
   contents: write
