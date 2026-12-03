@@ -32,7 +32,6 @@ jobs:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           BREVO_LIST_ID: ${{ secrets.BREVO_LIST_ID }}
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
-          SUBSCRIBERS_CSV_URL: ${{ secrets.SUBSCRIBERS_CSV_URL }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: python main.py
 
