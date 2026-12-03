@@ -2,7 +2,7 @@
 
 An automated job discovery and filtering pipeline that scrapes listings across LinkedIn, public Telegram channels, direct company ATS boards (Greenhouse, Lever, Ashby), and startup job sources, filters out scams/spam and ranks relevance using Gemini structured JSON output, and delivers a daily HTML email digest via Brevo—paired with a static subscriber signup page in `docs/` for GitHub Pages.
 
-[./assets/arch.png](./assets/arch.png)
+![./assets/arch.png](./assets/arch.png)
 
 ---
 
