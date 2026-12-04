@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable, Sequence
+from concurrent.futures import ThreadPoolExecutor
 import logging
 import re
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -111,3 +113,72 @@ def resolve_and_verify_url(
     finally:
         if owns_client:
             active_client.close()
+
+
+def resolve_urls_batch(
+    urls: Sequence[str],
+    *,
+    resolver: Callable[[str], tuple[bool, str]] | None = None,
+    cache: dict[str, tuple[bool, str]] | None = None,
+    max_workers: int = 8,
+    timeout_seconds: float = 5.0,
+) -> dict[str, tuple[bool, str]]:
+    """Resolve and verify a batch of URLs with bounded concurrency and in-run caching.
+
+    Returns a mapping from each input URL string to (is_alive, cleaned_final_url).
+    """
+    shared_cache = cache if cache is not None else {}
+    results: dict[str, tuple[bool, str]] = {}
+    pending_by_cleaned: dict[str, list[str]] = {}
+
+    for raw_url in urls:
+        key = (raw_url or "").strip()
+        cleaned = strip_tracking_params(key)
+        if not cleaned:
+            results[raw_url] = (False, "")
+            continue
+        if cleaned in shared_cache:
+            results[raw_url] = shared_cache[cleaned]
+            continue
+        pending_by_cleaned.setdefault(cleaned, []).append(raw_url)
+
+    if not pending_by_cleaned:
+        return results
+
+    worker_count = max(1, min(max_workers, len(pending_by_cleaned)))
+    owns_client = resolver is None
+    shared_client = (
+        httpx.Client(
+            timeout=timeout_seconds,
+            follow_redirects=True,
+            limits=httpx.Limits(max_connections=worker_count, max_keepalive_connections=worker_count),
+        )
+        if owns_client
+        else None
+    )
+
+    def _check(cleaned_url: str) -> tuple[str, tuple[bool, str]]:
+        if resolver is not None:
+            return cleaned_url, resolver(cleaned_url)
+        return cleaned_url, resolve_and_verify_url(
+            cleaned_url,
+            client=shared_client,
+            timeout_seconds=timeout_seconds,
+        )
+
+    try:
+        if worker_count == 1:
+            checked = [_check(u) for u in pending_by_cleaned]
+        else:
+            with ThreadPoolExecutor(max_workers=worker_count) as pool:
+                checked = list(pool.map(_check, pending_by_cleaned.keys()))
+    finally:
+        if shared_client is not None:
+            shared_client.close()
+
+    for cleaned_url, outcome in checked:
+        shared_cache[cleaned_url] = outcome
+        for raw_url in pending_by_cleaned[cleaned_url]:
+            results[raw_url] = outcome
+
+    return results

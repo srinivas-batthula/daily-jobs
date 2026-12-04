@@ -319,20 +319,134 @@ def test_processor_drops_dead_urls_via_url_resolver(tmp_path: Path) -> None:
     )
 
     def fake_resolver(url: str) -> tuple[bool, str]:
+        resolver_calls.append(url)
         if "dead.acme.com" in url:
             return False, ""
         return True, "https://careers.acme.com/1"
 
+    resolver_calls: list[str] = []
+    fake_client = _FakeClient(payload)
     processor = JobProcessor(
         config={"scoring": {"min_match_score": 70}},
         seen_path=seen_file,
-        client=_FakeClient(payload),
+        client=fake_client,
         sleep_fn=lambda _: None,
         verify_urls=True,
         url_resolver=fake_resolver,
     )
 
-    accepted = processor.process([_job("alive-1"), _job("dead-1")], save_seen=False)
+    accepted = processor.process([_job("alive-1"), _job("dead-1", url="https://dead.acme.com/404")], save_seen=False)
     assert len(accepted) == 1
     assert accepted[0]["job_id"] == "alive-1"
     assert accepted[0]["direct_apply_url"] == "https://careers.acme.com/1"
+    # Dead URL must be dropped BEFORE Gemini is called, and Gemini sees the resolved URL
+    assert len(fake_client.models.calls) == 1
+    prompt_sent = fake_client.models.calls[0]["contents"]
+    assert "dead-1" not in prompt_sent
+    assert "https://careers.acme.com/1" in prompt_sent
+    # Resolver was called once per unique URL (pre-Gemini only, not re-called post-Gemini)
+    assert len(resolver_calls) == 2
+
+
+def test_processor_extracts_external_url_from_social_post_before_gemini(tmp_path: Path) -> None:
+    seen_file = tmp_path / "seen_jobs.json"
+    seen_file.write_text("{}", encoding="utf-8")
+
+    payload = BatchEvaluationResponse(
+        evaluations=[
+            JobEvaluation(
+                job_id="tg-1",
+                is_legitimate=True,
+                scam_reason="",
+                match_score=86,
+                direct_apply_url="",
+                one_line_summary="Direct ATS link extracted.",
+            )
+        ]
+    )
+
+    seen_urls: list[str] = []
+
+    def fake_resolver(url: str) -> tuple[bool, str]:
+        seen_urls.append(url)
+        return True, "https://jobs.lever.co/acme/123"
+
+    fake_client = _FakeClient(payload)
+    processor = JobProcessor(
+        config={"scoring": {"min_match_score": 70}},
+        seen_path=seen_file,
+        client=fake_client,
+        sleep_fn=lambda _: None,
+        verify_urls=True,
+        url_resolver=fake_resolver,
+    )
+
+    job = _job(
+        "tg-1",
+        url="https://t.me/s/jobs/100",
+        description="Apply directly at https://jobs.lever.co/acme/123?utm_source=tg",
+    )
+    accepted = processor.process([job], save_seen=False)
+    assert len(accepted) == 1
+    assert seen_urls == ["https://jobs.lever.co/acme/123"]
+    assert accepted[0]["direct_apply_url"] == "https://jobs.lever.co/acme/123"
+    assert "https://jobs.lever.co/acme/123" in fake_client.models.calls[0]["contents"]
+
+
+def test_processor_falls_back_to_gemma_with_fenced_json(tmp_path: Path) -> None:
+    seen_file = tmp_path / "seen_jobs.json"
+    seen_file.write_text("{}", encoding="utf-8")
+
+    attempted: list[tuple[str, Any]] = []
+    payload = BatchEvaluationResponse(
+        evaluations=[
+            JobEvaluation(
+                job_id="gemma-1",
+                is_legitimate=True,
+                scam_reason="",
+                match_score=84,
+                direct_apply_url="https://careers.acme.com/gemma-1",
+                one_line_summary="Good match.",
+            )
+        ]
+    )
+
+    class _GemmaFallbackModels:
+        def generate_content(self, *, model: str, contents: str, config: Any) -> Any:
+            attempted.append((model, getattr(config, "response_mime_type", None)))
+            if model != "gemma-4-26b-a4b-it":
+                raise RuntimeError(f"429 RESOURCE_EXHAUSTED daily quota exceeded for {model}")
+            assert "Return ONLY valid JSON" in contents
+            return SimpleNamespace(text=f"```json\n{payload.model_dump_json()}\n```")
+
+    class _GemmaFallbackClient:
+        models = _GemmaFallbackModels()
+
+    cfg = {
+        "scoring": {
+            "min_match_score": 70,
+            "gemini_model": "gemini-3.5-flash-lite",
+            "fallback_models": [
+                "gemini-3.1-flash-lite",
+                "gemini-3.6-flash",
+                "gemma-4-26b-a4b-it",
+            ],
+        }
+    }
+    processor = JobProcessor(
+        config=cfg,
+        seen_path=seen_file,
+        client=_GemmaFallbackClient(),
+        sleep_fn=lambda _: None,
+        verify_urls=False,
+    )
+
+    accepted = processor.process([_job("gemma-1")], save_seen=False)
+    assert len(accepted) == 1
+    assert accepted[0]["job_id"] == "gemma-1"
+    assert attempted == [
+        ("gemini-3.5-flash-lite", "application/json"),
+        ("gemini-3.1-flash-lite", "application/json"),
+        ("gemini-3.6-flash", "application/json"),
+        ("gemma-4-26b-a4b-it", None),
+    ]

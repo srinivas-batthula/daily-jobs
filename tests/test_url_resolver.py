@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import httpx
 
-from utils.url_resolver import resolve_and_verify_url, strip_tracking_params
+from utils.url_resolver import resolve_and_verify_url, resolve_urls_batch, strip_tracking_params
 
 
 def test_strip_tracking_params_keeps_essential_job_ids() -> None:
@@ -61,3 +61,49 @@ def test_resolve_and_verify_url_redirects_head_fallback_and_dead_links() -> None
     assert resolve_and_verify_url("https://dead.example.com/job/3", client=client) == (False, "")
     assert resolve_and_verify_url("https://closed.example.com/start", client=client) == (False, "")
     assert resolve_and_verify_url("https://dnsfail.example.com/job/4", client=client) == (False, "")
+
+
+def test_resolve_urls_batch_caches_and_deduplicates() -> None:
+    calls: list[str] = []
+
+    def fake_resolver(url: str) -> tuple[bool, str]:
+        calls.append(url)
+        if "dead" in url:
+            return False, ""
+        return True, url
+
+    cache: dict[str, tuple[bool, str]] = {}
+    batch_1 = resolve_urls_batch(
+        [
+            "https://careers.acme.com/job/1?utm_source=tg",
+            "https://careers.acme.com/job/1?ref=hn",
+            "https://dead.acme.com/404",
+        ],
+        resolver=fake_resolver,
+        cache=cache,
+        max_workers=4,
+    )
+
+    assert len(calls) == 2
+    assert batch_1["https://careers.acme.com/job/1?utm_source=tg"] == (
+        True,
+        "https://careers.acme.com/job/1",
+    )
+    assert batch_1["https://careers.acme.com/job/1?ref=hn"] == (
+        True,
+        "https://careers.acme.com/job/1",
+    )
+    assert batch_1["https://dead.acme.com/404"] == (False, "")
+
+    # Second call with same cleaned URL should hit cache with 0 new resolver calls
+    batch_2 = resolve_urls_batch(
+        ["https://careers.acme.com/job/1?gclid=999"],
+        resolver=fake_resolver,
+        cache=cache,
+        max_workers=4,
+    )
+    assert len(calls) == 2
+    assert batch_2["https://careers.acme.com/job/1?gclid=999"] == (
+        True,
+        "https://careers.acme.com/job/1",
+    )

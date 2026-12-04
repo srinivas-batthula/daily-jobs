@@ -163,6 +163,20 @@ class StartupSiteCollector:
         locations = [clean_text(loc) for loc in cfg.get("locations", []) if clean_text(loc)]
         selected_sites = sites or list(STARTUP_SITES.keys())
 
+        cfg_overrides_raw = startup_cfg.get("actor_overrides")
+        cfg_overrides = (
+            {
+                clean_text(k): clean_text(v)
+                for k, v in cfg_overrides_raw.items()
+                if clean_text(k) and clean_text(v)
+            }
+            if isinstance(cfg_overrides_raw, dict)
+            else {}
+        )
+        effective_overrides = {**cfg_overrides, **self.actor_overrides}
+        previous_overrides = self.actor_overrides
+        self.actor_overrides = effective_overrides
+
         collected: list[JobDict] = []
         owns_client = self.client is None
         active_client = self.client or httpx.Client(timeout=self.timeout_seconds, follow_redirects=True)
@@ -185,6 +199,7 @@ class StartupSiteCollector:
                     logger.warning("Skipping startup site %s: %s", site_key, classify_http_error(exc))
                     continue
         finally:
+            self.actor_overrides = previous_overrides
             if owns_client:
                 active_client.close()
 

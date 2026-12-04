@@ -8,7 +8,9 @@ from typing import Any
 
 from collectors.ats_boards import collect_ats_boards
 from collectors.common import JobDict, load_config_dict, select_recent_jobs
+from collectors.hackernews_hiring import collect_hackernews_hiring
 from collectors.linkedin import collect_linkedin
+from collectors.remoteok_api import collect_remoteok
 from collectors.startup_sites import StartupSiteCollector, collect_startup_sites
 from collectors.telegram_public import collect_telegram_public
 
@@ -20,7 +22,9 @@ __all__ = [
     "collect_all",
     "collect_all_with_stats",
     "collect_ats_boards",
+    "collect_hackernews_hiring",
     "collect_linkedin",
+    "collect_remoteok",
     "collect_startup_sites",
     "collect_telegram_public",
 ]
@@ -79,6 +83,38 @@ def collect_all_with_stats(
             raw_counts.setdefault("yc", 0)
             raw_counts.setdefault("hiringcafe", 0)
             logger.warning("Collector startup_sites failed unexpectedly: %s", exc)
+
+    hn_cfg = cfg.get("hackernews") if isinstance(cfg.get("hackernews"), dict) else {}
+    if hn_cfg.get("enabled", True) is not False:
+        try:
+            jobs = collect_hackernews_hiring(
+                keywords=hn_cfg.get("keywords") or None,
+                location_keywords=hn_cfg.get("location_keywords") or None,
+                max_age_hours=hn_cfg.get("max_age_hours"),
+                max_items=hn_cfg.get("max_items"),
+            )
+            raw_counts["hackernews"] = len(jobs)
+            logger.info("Collector hackernews_hiring returned %d job(s).", len(jobs))
+            all_jobs.extend(jobs)
+        except Exception as exc:
+            raw_counts["hackernews"] = 0
+            logger.warning("Collector hackernews_hiring failed unexpectedly: %s", exc)
+
+    remoteok_cfg = cfg.get("remoteok") if isinstance(cfg.get("remoteok"), dict) else {}
+    if remoteok_cfg.get("enabled", True) is not False:
+        try:
+            jobs = collect_remoteok(
+                keywords=remoteok_cfg.get("keywords") or None,
+                tags=remoteok_cfg.get("tags") or None,
+                max_age_hours=remoteok_cfg.get("max_age_hours"),
+                max_items=remoteok_cfg.get("max_items"),
+            )
+            raw_counts["remoteok"] = len(jobs)
+            logger.info("Collector remoteok_api returned %d job(s).", len(jobs))
+            all_jobs.extend(jobs)
+        except Exception as exc:
+            raw_counts["remoteok"] = 0
+            logger.warning("Collector remoteok_api failed unexpectedly: %s", exc)
 
     return select_recent_jobs(all_jobs), raw_counts
 

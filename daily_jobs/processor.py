@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 
 from collectors.common import JobDict, clean_text, get_env_var, load_config_dict
 from daily_jobs.storage import SeenJobsStore
-from utils.url_resolver import resolve_and_verify_url, strip_tracking_params
+from utils.url_resolver import resolve_and_verify_url, resolve_urls_batch, strip_tracking_params
 
 logger = logging.getLogger(__name__)
 
@@ -92,6 +92,27 @@ def _sanitize_http_url(value: Any) -> str:
     return ""
 
 
+def _build_generate_config(model_name: str) -> types.GenerateContentConfig:
+    """Build GenerateContentConfig, omitting JSON-mode fields for Gemma models."""
+    if model_name.lower().startswith("gemma"):
+        return types.GenerateContentConfig(temperature=0.1)
+    return types.GenerateContentConfig(
+        response_mime_type="application/json",
+        response_schema=BatchEvaluationResponse,
+        temperature=0.1,
+        automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+    )
+
+
+def _parse_batch_response(raw_text: str) -> BatchEvaluationResponse:
+    """Parse Gemini/Gemma response text into BatchEvaluationResponse, stripping code fences."""
+    cleaned = raw_text.strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*\n?", "", cleaned)
+        cleaned = re.sub(r"\n?```\s*$", "", cleaned).strip()
+    return BatchEvaluationResponse.model_validate_json(cleaned)
+
+
 def _classify_gemini_error(exc: Exception) -> str:
     """Classify Gemini API errors into 'rpm_limit', 'quota_exhausted', 'overloaded', or 'other'."""
     msg = str(exc).lower()
@@ -116,6 +137,19 @@ def _has_direct_apply_link(job: JobDict) -> bool:
             continue
         return True
     return False
+
+
+def _extract_candidate_url(job: JobDict) -> str:
+    """Select the best candidate apply URL from job['url'] or description."""
+    raw_url = _sanitize_http_url(job.get("url"))
+    if raw_url and not any(domain in raw_url.lower() for domain in _SOCIAL_ONLY_DOMAINS):
+        return raw_url
+
+    for match in _URL_RE.findall(clean_text(job.get("description"))):
+        candidate = _sanitize_http_url(match.rstrip(".,;:"))
+        if candidate and not any(domain in candidate.lower() for domain in _SOCIAL_ONLY_DOMAINS):
+            return candidate
+    return raw_url
 
 
 def detect_spam_reason(job: JobDict) -> str | None:
@@ -186,6 +220,8 @@ class JobProcessor:
         sleep_fn: Callable[[float], None] = time.sleep,
         verify_urls: bool = True,
         url_resolver: Callable[[str], tuple[bool, str]] | None = None,
+        url_workers: int = 8,
+        url_timeout_seconds: float = 5.0,
     ) -> None:
         self.cfg = load_config_dict(config)
         self.store = SeenJobsStore(seen_path)
@@ -194,7 +230,11 @@ class JobProcessor:
         self.inter_batch_delay = max(0.0, inter_batch_delay)
         self.sleep_fn = sleep_fn
         self.verify_urls = verify_urls
+        self._custom_url_resolver = url_resolver
         self.url_resolver = url_resolver or resolve_and_verify_url
+        self.url_workers = max(1, url_workers)
+        self.url_timeout_seconds = max(1.0, url_timeout_seconds)
+        self._url_cache: dict[str, tuple[bool, str]] = {}
         self._active_model_index = 0
         self.last_stage1_counts: dict[str, int] = {}
         self.last_passing_counts: dict[str, int] = {}
@@ -280,7 +320,7 @@ class JobProcessor:
             "Rules for each evaluation:",
             "1. Set is_legitimate=false for fake recruiter bait, unpaid/commission-only traps, pay-to-apply, or shady/phishing links, and explain briefly in scam_reason.",
             "2. Set match_score (0-100) based on role/skill fit and entry-level suitability (penalize roles requiring 3+ years experience).",
-            "3. Set direct_apply_url to the cleanest direct application URL from the posting (or the original url if already direct).",
+            "3. Keep direct_apply_url as the provided url (already resolved and cleaned) unless the description contains a more direct official ATS/application link.",
             "4. Set one_line_summary to a concise 1-sentence summary of the role and why it fits or does not fit.",
             "5. Preserve the exact job_id for every item.",
             "",
@@ -314,28 +354,29 @@ class JobProcessor:
         max_passes = max(1, self.max_retries)
         last_exc: Exception | None = None
 
-        gen_config = types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=BatchEvaluationResponse,
-            temperature=0.1,
-            automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
-        )
-
         for pass_idx in range(max_passes):
             offset = 0
             while offset < total_models:
                 idx = (self._active_model_index + offset) % total_models
                 model_name = models[idx]
+                gen_config = _build_generate_config(model_name)
+                call_prompt = (
+                    f'{prompt}\n\nReturn ONLY valid JSON matching {{"evaluations": '
+                    f'[{{"job_id": str, "is_legitimate": bool, "scam_reason": str, '
+                    f'"match_score": int, "direct_apply_url": str, "one_line_summary": str}}]}}.'
+                    if model_name.lower().startswith("gemma")
+                    else prompt
+                )
                 try:
                     response = self.client.models.generate_content(
                         model=model_name,
-                        contents=prompt,
+                        contents=call_prompt,
                         config=gen_config,
                     )
                     raw_text = getattr(response, "text", None)
                     if not isinstance(raw_text, str) or not raw_text.strip():
                         raise ValueError(f"Empty response text from Gemini model {model_name}")
-                    parsed = BatchEvaluationResponse.model_validate_json(raw_text)
+                    parsed = _parse_batch_response(raw_text)
                     self._active_model_index = idx
                     return parsed.evaluations
                 except Exception as exc:
@@ -354,13 +395,13 @@ class JobProcessor:
                         try:
                             response = self.client.models.generate_content(
                                 model=model_name,
-                                contents=prompt,
+                                contents=call_prompt,
                                 config=gen_config,
                             )
                             raw_text = getattr(response, "text", None)
                             if not isinstance(raw_text, str) or not raw_text.strip():
                                 raise ValueError(f"Empty response text from Gemini model {model_name}")
-                            parsed = BatchEvaluationResponse.model_validate_json(raw_text)
+                            parsed = _parse_batch_response(raw_text)
                             self._active_model_index = idx
                             return parsed.evaluations
                         except Exception as retry_exc:
@@ -390,26 +431,64 @@ class JobProcessor:
         logger.warning("Gemini batch judge failed for %d job(s) across all models: %s", len(batch), last_exc)
         return []
 
+    def resolve_candidate_urls(
+        self,
+        candidates: Sequence[JobDict],
+    ) -> tuple[list[dict[str, Any]], list[JobDict]]:
+        """Resolve redirects, strip tracking params, and drop dead URLs before Gemini."""
+        if not candidates:
+            return [], []
+
+        candidate_urls = [_extract_candidate_url(job) for job in candidates]
+        if not self.verify_urls:
+            cleaned_jobs: list[dict[str, Any]] = []
+            for job, raw_url in zip(candidates, candidate_urls):
+                cleaned_url = strip_tracking_params(raw_url) or raw_url
+                cleaned_jobs.append({**job, "url": cleaned_url, "resolved_url": cleaned_url})
+            return cleaned_jobs, []
+
+        resolved_map = resolve_urls_batch(
+            candidate_urls,
+            resolver=self._custom_url_resolver,
+            cache=self._url_cache,
+            max_workers=self.url_workers,
+            timeout_seconds=self.url_timeout_seconds,
+        )
+
+        alive_jobs: list[dict[str, Any]] = []
+        dead_jobs: list[JobDict] = []
+        for job, raw_url in zip(candidates, candidate_urls):
+            is_alive, resolved_url = resolved_map.get(raw_url, (False, ""))
+            if not is_alive or not resolved_url:
+                dead_jobs.append(job)
+                continue
+            alive_jobs.append({**job, "url": resolved_url, "resolved_url": resolved_url})
+
+        return alive_jobs, dead_jobs
+
     def process(self, jobs: Sequence[JobDict], *, save_seen: bool = True) -> list[dict[str, Any]]:
-        """Run Stage 1 + Stage 2, update seen_jobs.json, and return passing job dicts."""
+        """Run Stage 1 + pre-Gemini URL resolution + Stage 2, update seen_jobs.json, and return passing jobs."""
         candidates, spam_rejected = self.prefilter_jobs(jobs)
+        alive_candidates, dead_url_rejected = self.resolve_candidate_urls(candidates)
+
         stage1_counts: dict[str, int] = {}
-        for job in candidates:
+        for job in alive_candidates:
             bucket = source_bucket(str(job.get("source", "")))
             stage1_counts[bucket] = stage1_counts.get(bucket, 0) + 1
         self.last_stage1_counts = stage1_counts
         logger.info(
-            "Stage 1 pre-filter: %d candidate(s), %d rejected (from %d input).",
-            len(candidates),
+            "Stage 1 pre-filter: %d alive candidate(s), %d spam/title rejected, %d dead-URL dropped (from %d input).",
+            len(alive_candidates),
             len(spam_rejected),
+            len(dead_url_rejected),
             len(jobs),
         )
 
         evaluations_by_id: dict[str, JobEvaluation] = {}
-        for batch_index, start in enumerate(range(0, len(candidates), self.batch_size)):
+        for batch_index, start in enumerate(range(0, len(alive_candidates), self.batch_size)):
             if batch_index > 0 and self.inter_batch_delay > 0:
                 self.sleep_fn(self.inter_batch_delay)
-            batch = candidates[start : start + self.batch_size]
+            batch = alive_candidates[start : start + self.batch_size]
             batch_ids = {job["id"] for job in batch}
             for ev in self.judge_batch(batch):
                 if ev.job_id in batch_ids and ev.job_id not in evaluations_by_id:
@@ -420,7 +499,7 @@ class JobProcessor:
         scores_to_record: dict[str, int] = {}
         evaluated_jobs_to_mark: list[JobDict] = []
 
-        for job in candidates:
+        for job in alive_candidates:
             ev = evaluations_by_id.get(job["id"])
             if ev is None:
                 continue
@@ -428,15 +507,10 @@ class JobProcessor:
             scores_to_record[job["id"]] = ev.match_score
 
             if ev.is_legitimate and ev.match_score >= self.min_match_score:
-                safe_url = _sanitize_http_url(ev.direct_apply_url) or _sanitize_http_url(job.get("url", ""))
-                if self.verify_urls:
-                    is_alive, resolved_url = self.url_resolver(safe_url)
-                    if not is_alive:
-                        logger.info("Skipping job %s due to dead/closed URL: %s", ev.job_id, safe_url)
-                        continue
-                    safe_url = resolved_url
-                else:
-                    safe_url = strip_tracking_params(safe_url) or safe_url
+                gemini_url = _sanitize_http_url(ev.direct_apply_url)
+                base_url = _sanitize_http_url(job.get("resolved_url") or job.get("url", ""))
+                chosen_url = gemini_url or base_url
+                safe_url = strip_tracking_params(chosen_url) or chosen_url
 
                 bucket = source_bucket(str(job.get("source", "")))
                 passing_counts[bucket] = passing_counts.get(bucket, 0) + 1
@@ -455,17 +529,18 @@ class JobProcessor:
         self.last_passing_counts = passing_counts
 
         if save_seen:
-            if spam_rejected:
+            rejected_all = [job for job, _ in spam_rejected] + dead_url_rejected
+            if rejected_all:
                 self.store.mark_seen(
-                    [job for job, _ in spam_rejected],
-                    scores={job["id"]: 0 for job, _ in spam_rejected},
+                    rejected_all,
+                    scores={job["id"]: 0 for job in rejected_all},
                 )
             if evaluated_jobs_to_mark:
                 self.store.mark_seen(evaluated_jobs_to_mark, scores=scores_to_record)
 
             # Avoid wiping seen_jobs.json if all candidates failed Gemini evaluation.
-            if not candidates or spam_rejected or evaluated_jobs_to_mark:
-                self.store.save(force=not candidates)
+            if not alive_candidates or rejected_all or evaluated_jobs_to_mark:
+                self.store.save(force=not alive_candidates)
 
         passing.sort(key=lambda item: item["match_score"], reverse=True)
         return passing

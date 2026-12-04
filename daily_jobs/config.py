@@ -115,6 +115,27 @@ class StartupSitesConfig(BaseModel):
     """Settings for Apify-backed startup job site collectors."""
 
     enabled: bool = False
+    actor_overrides: dict[str, str] = Field(default_factory=dict)
+
+
+class HackerNewsConfig(BaseModel):
+    """Settings for the Hacker News 'Who is hiring?' collector."""
+
+    enabled: bool = True
+    keywords: list[str] = Field(default_factory=list)
+    location_keywords: list[str] = Field(default_factory=list)
+    max_age_hours: int | None = Field(default=None, ge=1)
+    max_items: int | None = Field(default=None, ge=1)
+
+
+class RemoteOKConfig(BaseModel):
+    """Settings for the RemoteOK public API collector."""
+
+    enabled: bool = True
+    keywords: list[str] = Field(default_factory=list)
+    tags: list[str] = Field(default_factory=list)
+    max_age_hours: int | None = Field(default=None, ge=1)
+    max_items: int | None = Field(default=None, ge=1)
 
 
 class AppConfig(BaseModel):
@@ -126,6 +147,8 @@ class AppConfig(BaseModel):
     telegram_channels: list[str] = Field(default_factory=list)
     ats_boards: list[ATSBoardConfig] = Field(default_factory=list)
     startup_sites: StartupSitesConfig = Field(default_factory=StartupSitesConfig)
+    hackernews: HackerNewsConfig = Field(default_factory=HackerNewsConfig)
+    remoteok: RemoteOKConfig = Field(default_factory=RemoteOKConfig)
     scoring: ScoringConfig = Field(default_factory=ScoringConfig)
     linkedin: LinkedInConfig = Field(default_factory=LinkedInConfig)
 

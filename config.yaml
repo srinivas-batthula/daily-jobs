@@ -112,12 +112,25 @@ ats_boards:
 
 startup_sites:
   enabled: false
+  # Optional Apify Store actor overrides (paid/rented community actors):
+  # actor_overrides:
+  #   wellfound: radeance/wellfound-job-listings-scraper
+  #   yc_work_at_a_startup: pipiagent/workatastartup-jobs-scraper
+  #   hiringcafe: memo23/hiring-cafe-scraper
+
+hackernews:
+  enabled: true
+
+remoteok:
+  enabled: true
 
 scoring:
   min_match_score: 70
-  gemini_model: gemini-3.1-flash-lite
+  gemini_model: gemini-3.5-flash-lite
   fallback_models:
-    - gemini-2.5-flash
+    - gemini-3.1-flash-lite
+    - gemini-3.6-flash
+    - gemma-4-26b-a4b-it
   max_experience_years: 2
 
 linkedin:
