@@ -98,6 +98,11 @@ telegram_channels:
   - fresheroffcampus
   - mentorsetu
   - VamsiBhavaniChannel
+  - dot_aware                    
+  - jobs_and_internships_updates 
+  - goyalarsh                    
+  - vijaykushal                  
+  - codingsolution_IT
 
 # Company ATS board configurations.
 # Supported types: greenhouse | lever | ashby
