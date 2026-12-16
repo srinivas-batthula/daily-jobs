@@ -3,8 +3,14 @@
 from __future__ import annotations
 
 import httpx
+import pytest
 
-from utils.url_resolver import resolve_and_verify_url, resolve_urls_batch, strip_tracking_params
+from utils.url_resolver import (
+    is_valid_http_url,
+    resolve_and_verify_url,
+    resolve_urls_batch,
+    strip_tracking_params,
+)
 
 
 def test_strip_tracking_params_keeps_essential_job_ids() -> None:
@@ -107,3 +113,100 @@ def test_resolve_urls_batch_caches_and_deduplicates() -> None:
         True,
         "https://careers.acme.com/job/1",
     )
+
+
+@pytest.mark.parametrize(
+    "bad_url",
+    [
+        "https://bit.l\u2026",
+        "https://bit.l\u2026/abc",
+        "https://example.com/job\u2026",
+        "https://example.com/job 1",
+        "https://exa mple.com/job",
+        "https://example.com/job\x001",
+        "https://example.com/job\n1",
+        "https://example.com/job\t1",
+        "example.com/job",
+        "https:///job",
+        "https://:80/job",
+        "https://bücher.de/job",
+        "https://[invalid/job",
+        "https://example.com:badport/job",
+    ],
+)
+def test_rejects_truncated_and_malformed_urls(bad_url: str) -> None:
+    assert is_valid_http_url(bad_url) is False
+    assert strip_tracking_params(bad_url) == ""
+
+
+def test_resolve_and_verify_url_skips_malformed_without_http_and_catches_client_errors() -> None:
+    called_urls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        called_urls.append(url)
+        if "invalid-url.example.com" in url:
+            raise httpx.InvalidURL("Invalid URL")
+        if "unicode-err.example.com" in url:
+            raise UnicodeError("IDNA encoding failed")
+        if "value-err.example.com" in url:
+            raise ValueError("Bad URL value")
+        return httpx.Response(200)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+
+    assert resolve_and_verify_url("https://bit.l\u2026", client=client) == (False, "")
+    assert resolve_and_verify_url("https://bit.l\u2026/abc", client=client) == (False, "")
+    assert resolve_and_verify_url("https://example.com/has space", client=client) == (False, "")
+    assert called_urls == []
+
+    assert resolve_and_verify_url("https://invalid-url.example.com/job", client=client) == (False, "")
+    assert resolve_and_verify_url("https://unicode-err.example.com/job", client=client) == (False, "")
+    assert resolve_and_verify_url("https://value-err.example.com/job", client=client) == (False, "")
+    assert len(called_urls) == 3
+
+
+def test_resolve_urls_batch_mixed_valid_and_malformed() -> None:
+    def fake_resolver(url: str) -> tuple[bool, str]:
+        if "boom-invalid" in url:
+            raise httpx.InvalidURL("Invalid URL")
+        if "boom-unicode" in url:
+            raise UnicodeError("Bad IDNA")
+        if "boom-value" in url:
+            raise ValueError("Bad value")
+        return True, url
+
+    urls = [
+        "https://careers.acme.com/job/1?utm_source=x",
+        "https://bit.l\u2026",
+        "https://bit.l\u2026/abc",
+        "https://example.com/has space",
+        "https://bücher.de/job",
+        "https://[invalid/job",
+        "https://boom-invalid.example.com/job",
+        "https://boom-unicode.example.com/job",
+        "https://boom-value.example.com/job",
+        "https://jobs.lever.co/acme/2?ref=feed",
+    ]
+
+    results = resolve_urls_batch(urls, resolver=fake_resolver, max_workers=4)
+
+    assert results["https://careers.acme.com/job/1?utm_source=x"] == (
+        True,
+        "https://careers.acme.com/job/1",
+    )
+    assert results["https://jobs.lever.co/acme/2?ref=feed"] == (
+        True,
+        "https://jobs.lever.co/acme/2",
+    )
+    for bad in [
+        "https://bit.l\u2026",
+        "https://bit.l\u2026/abc",
+        "https://example.com/has space",
+        "https://bücher.de/job",
+        "https://[invalid/job",
+        "https://boom-invalid.example.com/job",
+        "https://boom-unicode.example.com/job",
+        "https://boom-value.example.com/job",
+    ]:
+        assert results[bad] == (False, "")

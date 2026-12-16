@@ -35,14 +35,43 @@ _CLOSED_JOB_QUERY_RE = re.compile(
 )
 
 
+def is_valid_http_url(url: str) -> bool:
+    """Return True if url is a well-formed http(s) URL safe for HTTP client requests."""
+    text = (url or "").strip() if isinstance(url, str) else ""
+    if not text:
+        return False
+
+    # Reject truncated ellipsis, ASCII control chars, and any whitespace.
+    if "\u2026" in text:
+        return False
+    if any(ord(ch) < 0x20 or ord(ch) == 0x7F or ch.isspace() for ch in text):
+        return False
+
+    try:
+        parts = urlsplit(text)
+        _ = parts.port
+    except ValueError:
+        return False
+
+    if parts.scheme.lower() not in {"http", "https"} or not parts.netloc:
+        return False
+
+    hostname = parts.hostname or ""
+    if not hostname or not hostname.isascii():
+        return False
+
+    return True
+
+
 def strip_tracking_params(url: str) -> str:
     """Remove tracking query parameters while preserving essential job IDs and params."""
-    text = (url or "").strip()
-    if not text:
+    text = (url or "").strip() if isinstance(url, str) else ""
+    if not is_valid_http_url(text):
         return ""
 
-    parts = urlsplit(text)
-    if parts.scheme.lower() not in {"http", "https"} or not parts.netloc:
+    try:
+        parts = urlsplit(text)
+    except ValueError:
         return ""
 
     kept_params: list[tuple[str, str]] = []
@@ -57,7 +86,10 @@ def strip_tracking_params(url: str) -> str:
 
 
 def _looks_like_closed_job_url(url: str) -> bool:
-    parts = urlsplit(url)
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return False
     return bool(_CLOSED_JOB_PATH_RE.search(parts.path) or _CLOSED_JOB_QUERY_RE.search(parts.query))
 
 
@@ -74,6 +106,8 @@ def resolve_and_verify_url(
     """
     cleaned_input = strip_tracking_params(url)
     if not cleaned_input:
+        if isinstance(url, str) and url.strip():
+            logger.warning("Skipping malformed or unsupported URL: %r", url)
         return False, ""
 
     headers = {
@@ -90,8 +124,8 @@ def resolve_and_verify_url(
             response = active_client.head(cleaned_input, headers=headers, follow_redirects=True)
             if response.status_code in {403, 405, 400, 501}:
                 response = active_client.get(cleaned_input, headers=headers, follow_redirects=True)
-        except httpx.RequestError as exc:
-            logger.info("Dead/unreachable URL (%s): %s", type(exc).__name__, cleaned_input)
+        except (httpx.RequestError, httpx.InvalidURL, ValueError, UnicodeError) as exc:
+            logger.warning("Dead/invalid URL (%s): %s", type(exc).__name__, cleaned_input)
             return False, ""
 
         status = response.status_code
@@ -132,9 +166,11 @@ def resolve_urls_batch(
     pending_by_cleaned: dict[str, list[str]] = {}
 
     for raw_url in urls:
-        key = (raw_url or "").strip()
+        key = (raw_url or "").strip() if isinstance(raw_url, str) else ""
         cleaned = strip_tracking_params(key)
         if not cleaned:
+            if key:
+                logger.warning("Skipping malformed or unsupported URL in batch: %r", raw_url)
             results[raw_url] = (False, "")
             continue
         if cleaned in shared_cache:
@@ -158,13 +194,17 @@ def resolve_urls_batch(
     )
 
     def _check(cleaned_url: str) -> tuple[str, tuple[bool, str]]:
-        if resolver is not None:
-            return cleaned_url, resolver(cleaned_url)
-        return cleaned_url, resolve_and_verify_url(
-            cleaned_url,
-            client=shared_client,
-            timeout_seconds=timeout_seconds,
-        )
+        try:
+            if resolver is not None:
+                return cleaned_url, resolver(cleaned_url)
+            return cleaned_url, resolve_and_verify_url(
+                cleaned_url,
+                client=shared_client,
+                timeout_seconds=timeout_seconds,
+            )
+        except (httpx.InvalidURL, ValueError, UnicodeError) as exc:
+            logger.warning("Skipping invalid URL (%s): %s", type(exc).__name__, cleaned_url)
+            return cleaned_url, (False, "")
 
     try:
         if worker_count == 1:

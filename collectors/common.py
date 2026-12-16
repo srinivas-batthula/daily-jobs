@@ -102,8 +102,13 @@ def epoch_ms_to_iso(value: Any) -> str:
     if value is None or value == "":
         return ""
     if isinstance(value, (int, float)):
+        if isinstance(value, float) and value != value:  # NaN
+            return ""
         seconds = float(value) / 1000.0 if value > 1e11 else float(value)
-        return datetime.fromtimestamp(seconds, tz=timezone.utc).isoformat()
+        try:
+            return datetime.fromtimestamp(seconds, tz=timezone.utc).isoformat()
+        except (ValueError, OverflowError, OSError):
+            return ""
     return clean_text(value)
 
 
@@ -166,7 +171,10 @@ def parse_posted_at(value: str) -> datetime | None:
     if text.isdigit():
         num = float(text)
         seconds = num / 1000.0 if num > 1e11 else num
-        return datetime.fromtimestamp(seconds, tz=timezone.utc)
+        try:
+            return datetime.fromtimestamp(seconds, tz=timezone.utc)
+        except (ValueError, OverflowError, OSError):
+            return None
 
     if len(text) == 10 and text[4] == "-" and text[7] == "-":
         try:
@@ -284,9 +292,9 @@ def request_with_retries(
         try:
             response = client.request(method, url, headers=attempt_headers, **kwargs)
             if response.status_code in RETRYABLE_STATUS_CODES and attempt < total_attempts - 1:
-                retry_after = response.headers.get("Retry-After", "")
+                retry_after = response.headers.get("Retry-After", "").strip()
                 delay = (
-                    float(retry_after)
+                    min(float(retry_after), 60.0)
                     if retry_after.isdigit()
                     else backoff_base * (2**attempt) + random.uniform(0.05, 0.35)
                 )
@@ -340,6 +348,8 @@ def classify_http_error(exc: Exception) -> str:
         return "request timed out"
     if isinstance(exc, httpx.TransportError):
         return f"network error ({type(exc).__name__})"
+    if isinstance(exc, httpx.InvalidURL):
+        return "invalid URL"
     if isinstance(exc, ValueError):
         return "invalid/unexpected response payload"
     return str(exc)

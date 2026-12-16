@@ -52,7 +52,7 @@ def _fetch_subscribers_from_csv(
     sleep_fn: Callable[[float], None] = time.sleep,
 ) -> list[str]:
     response = request_with_retries(client, "GET", csv_url, max_retries=2, sleep_fn=sleep_fn)
-    text = response.text.strip()
+    text = response.text.lstrip("\ufeff").strip()
     if not text:
         return []
 
@@ -272,7 +272,7 @@ def format_digest_html(
             company = html.escape(clean_text(job.get("company")) or "Unknown")
             location = html.escape(clean_text(job.get("location")) or "Location not specified")
             source = html.escape(clean_text(job.get("source")))
-            score = int(job.get("match_score", 0))
+            score = int(job.get("match_score") or 0)
             apply_url = html.escape(clean_text(job.get("direct_apply_url") or job.get("url")))
             summary = html.escape(clean_text(job.get("one_line_summary")))
 

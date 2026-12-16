@@ -37,7 +37,11 @@ def run_pipeline(
     """Execute one collect -> pre-filter -> Gemini judge -> URL verify -> Brevo delivery cycle."""
     load_config(config_path)
 
-    discovered, raw_counts = collect_all_with_stats(config_path)
+    try:
+        discovered, raw_counts = collect_all_with_stats(config_path)
+    except Exception as exc:
+        logger.exception("Collector stage failed unexpectedly; continuing with 0 jobs: %s", exc)
+        discovered, raw_counts = [], {}
     logger.info("Collected %d total job(s) across all sources (raw=%s).", len(discovered), raw_counts)
 
     processor = JobProcessor(
@@ -60,7 +64,11 @@ def run_pipeline(
         print(format_digest_text(approved, source_health=source_health))
         return 0
 
-    sent_count = send_daily_digest(approved, source_health=source_health, dotenv_path=env_path)
+    try:
+        sent_count = send_daily_digest(approved, source_health=source_health, dotenv_path=env_path)
+    except Exception as exc:
+        logger.error("Email delivery failed (degrading gracefully): %s", exc)
+        sent_count = 0
     logger.info("Pipeline complete: %d approved job(s), %d email(s) sent.", len(approved), sent_count)
     return 0
 

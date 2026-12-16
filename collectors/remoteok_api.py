@@ -200,7 +200,7 @@ def collect_remoteok(
                 headers={"User-Agent": custom_ua},
             )
             payload = response.json()
-        except (httpx.HTTPError, ValueError) as exc:
+        except (httpx.HTTPError, httpx.InvalidURL, ValueError) as exc:
             logger.warning("Failed to fetch RemoteOK API: %s", classify_http_error(exc))
             return []
 

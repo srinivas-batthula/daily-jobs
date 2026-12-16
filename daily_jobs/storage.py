@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 from typing import Any
 
-from collectors.common import JobDict
+from collectors.common import JobDict, clean_text
 from daily_jobs.models import JobPosting
 
 logger = logging.getLogger(__name__)
@@ -45,11 +45,18 @@ class SeenJobsStore:
 
         raw_health = data.pop(SOURCE_HEALTH_KEY, None)
         if isinstance(raw_health, dict):
-            self._source_health = {
-                str(k): {str(sk): int(sv) for sk, sv in v.items()}
-                for k, v in raw_health.items()
-                if isinstance(v, dict)
-            }
+            parsed_health: dict[str, dict[str, int]] = {}
+            for k, v in raw_health.items():
+                if not isinstance(v, dict):
+                    continue
+                metrics: dict[str, int] = {}
+                for sk, sv in v.items():
+                    try:
+                        metrics[str(sk)] = int(sv)
+                    except (TypeError, ValueError):
+                        metrics[str(sk)] = 0
+                parsed_health[str(k)] = metrics
+            self._source_health = parsed_health
         return data
 
     def __len__(self) -> int:
@@ -82,6 +89,12 @@ class SeenJobsStore:
 
     def has_seen(self, job: JobDict | JobPosting) -> bool:
         """Return True if the job was present in the loaded seen_jobs.json."""
+        if isinstance(job, JobPosting):
+            return job.id in self._records
+        if isinstance(job, dict):
+            jid = clean_text(job.get("id"))
+            if jid:
+                return jid in self._records
         posting = JobPosting.from_dict(job)
         return posting.id in self._records
 

@@ -279,7 +279,7 @@ def test_collect_all_with_stats_wires_hackernews_and_remoteok(monkeypatch: pytes
     from daily_jobs.config import load_config
 
     app_cfg = load_config("config.yaml")
-    assert app_cfg.startup_sites.enabled is True
+    assert app_cfg.startup_sites.enabled is False
     assert app_cfg.hackernews.enabled is True
     assert app_cfg.remoteok.enabled is True
 

@@ -407,3 +407,26 @@ def test_select_recent_jobs_prefers_24h_and_falls_back_when_under_10() -> None:
     two_recent = [mk(1, hours_ago=2), mk(2, hours_ago=10)]
     selected_fallback = select_recent_jobs(two_recent + two_old, now=now)
     assert [j["title"] for j in selected_fallback] == ["Role 1", "Role 2", "Role 100", "Role 101"]
+
+
+def test_common_timestamp_and_retry_after_edge_cases() -> None:
+    from collectors.common import epoch_ms_to_iso, parse_posted_at, request_with_retries
+
+    assert epoch_ms_to_iso(float("nan")) == ""
+    assert epoch_ms_to_iso(1e20) == ""
+    assert parse_posted_at("99999999999999999999") is None
+
+    slept: list[float] = []
+    calls = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            return httpx.Response(429, headers={"Retry-After": "86400"})
+        return httpx.Response(200, json={"ok": True})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    resp = request_with_retries(client, "GET", "https://example.com/api", max_retries=1, sleep_fn=slept.append)
+    assert resp.status_code == 200
+    assert slept == [60.0]

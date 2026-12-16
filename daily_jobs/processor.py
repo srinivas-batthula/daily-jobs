@@ -8,7 +8,6 @@ from pathlib import Path
 import re
 import time
 from typing import Any
-from urllib.parse import urlparse
 
 from google import genai
 from google.genai import types
@@ -16,7 +15,7 @@ from pydantic import BaseModel, Field
 
 from collectors.common import JobDict, clean_text, get_env_var, load_config_dict
 from daily_jobs.storage import SeenJobsStore
-from utils.url_resolver import resolve_and_verify_url, resolve_urls_batch, strip_tracking_params
+from utils.url_resolver import is_valid_http_url, resolve_and_verify_url, resolve_urls_batch, strip_tracking_params
 
 logger = logging.getLogger(__name__)
 
@@ -84,12 +83,9 @@ class BatchEvaluationResponse(BaseModel):
 def _sanitize_http_url(value: Any) -> str:
     """Return value if it is a valid http(s) URL with a host, else empty string."""
     text = clean_text(value)
-    if not text:
+    if not text or not is_valid_http_url(text):
         return ""
-    parsed = urlparse(text)
-    if parsed.scheme.lower() in {"http", "https"} and bool(parsed.netloc):
-        return text
-    return ""
+    return text
 
 
 def _build_generate_config(model_name: str) -> types.GenerateContentConfig:
@@ -110,7 +106,21 @@ def _parse_batch_response(raw_text: str) -> BatchEvaluationResponse:
     if cleaned.startswith("```"):
         cleaned = re.sub(r"^```(?:json)?\s*\n?", "", cleaned)
         cleaned = re.sub(r"\n?```\s*$", "", cleaned).strip()
-    return BatchEvaluationResponse.model_validate_json(cleaned)
+    try:
+        return BatchEvaluationResponse.model_validate_json(cleaned)
+    except ValueError:
+        fenced_match = re.search(r"```(?:json)?\s*\n?([\s\S]*?)\n?```", raw_text)
+        if fenced_match:
+            candidate = fenced_match.group(1).strip()
+            try:
+                return BatchEvaluationResponse.model_validate_json(candidate)
+            except ValueError:
+                pass
+        start = cleaned.find("{")
+        end = cleaned.rfind("}")
+        if start != -1 and end > start:
+            return BatchEvaluationResponse.model_validate_json(cleaned[start : end + 1])
+        raise
 
 
 def _classify_gemini_error(exc: Exception) -> str:
@@ -269,18 +279,31 @@ class JobProcessor:
         spam_rejected: list[tuple[JobDict, str]] = []
         batch_ids: set[str] = set()
 
-        for job in jobs:
-            job_id = clean_text(job.get("id"))
-            if not job_id or job_id in batch_ids or self.store.has_seen(job):
+        for raw_job in jobs:
+            if not isinstance(raw_job, dict):
+                continue
+            job_id = clean_text(raw_job.get("id"))
+            if not job_id or job_id in batch_ids or self.store.has_seen(raw_job):
                 continue
             batch_ids.add(job_id)
+
+            job: JobDict = {
+                "id": job_id,
+                "title": clean_text(raw_job.get("title")),
+                "company": clean_text(raw_job.get("company")),
+                "location": clean_text(raw_job.get("location")),
+                "source": clean_text(raw_job.get("source")),
+                "url": clean_text(raw_job.get("url")),
+                "posted_at": clean_text(raw_job.get("posted_at")),
+                "description": clean_text(raw_job.get("description")),
+            }
 
             spam_reason = detect_spam_reason(job)
             if spam_reason is not None:
                 spam_rejected.append((job, spam_reason))
                 continue
 
-            irrelevant_reason = detect_irrelevant_title(clean_text(job.get("title")))
+            irrelevant_reason = detect_irrelevant_title(job["title"])
             if irrelevant_reason is not None:
                 spam_rejected.append((job, irrelevant_reason))
                 continue
@@ -331,13 +354,13 @@ class JobProcessor:
             lines.extend(
                 [
                     "---",
-                    f"job_id: {job['id']}",
-                    f"source: {job.get('source', '')}",
-                    f"title: {job.get('title', '')}",
-                    f"company: {job.get('company', '')}",
-                    f"location: {job.get('location', '')}",
-                    f"url: {job.get('url', '')}",
-                    f"posted_at: {job.get('posted_at', '')}",
+                    f"job_id: {clean_text(job.get('id'))}",
+                    f"source: {clean_text(job.get('source'))}",
+                    f"title: {clean_text(job.get('title'))}",
+                    f"company: {clean_text(job.get('company'))}",
+                    f"location: {clean_text(job.get('location'))}",
+                    f"url: {clean_text(job.get('url'))}",
+                    f"posted_at: {clean_text(job.get('posted_at'))}",
                     f"description: {clean_text(job.get('description'))[:1200]}",
                 ]
             )
@@ -377,6 +400,8 @@ class JobProcessor:
                     if not isinstance(raw_text, str) or not raw_text.strip():
                         raise ValueError(f"Empty response text from Gemini model {model_name}")
                     parsed = _parse_batch_response(raw_text)
+                    if not parsed.evaluations:
+                        raise ValueError(f"Empty evaluations list from Gemini model {model_name}")
                     self._active_model_index = idx
                     return parsed.evaluations
                 except Exception as exc:
@@ -402,6 +427,8 @@ class JobProcessor:
                             if not isinstance(raw_text, str) or not raw_text.strip():
                                 raise ValueError(f"Empty response text from Gemini model {model_name}")
                             parsed = _parse_batch_response(raw_text)
+                            if not parsed.evaluations:
+                                raise ValueError(f"Empty evaluations list from Gemini model {model_name}")
                             self._active_model_index = idx
                             return parsed.evaluations
                         except Exception as retry_exc:

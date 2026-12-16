@@ -151,3 +151,21 @@ def test_send_daily_digest_skips_empty_and_sends_individualized_emails() -> None
     assert sent_payloads[0]["to"] == [{"email": "u1@example.com"}]
     assert sent_payloads[1]["to"] == [{"email": "u2@example.com"}]
     assert sent_payloads[0]["sender"]["email"] == "radar@example.com"
+
+
+def test_mailer_handles_utf8_bom_csv_and_none_match_score() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, text="\ufeffemail,status\nbom@example.com,active\n")
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    subs = fetch_active_subscribers(
+        csv_url="https://example.com/subs.csv",
+        client=client,
+        sleep_fn=lambda _: None,
+    )
+    assert subs == ["bom@example.com"]
+
+    html_body = format_digest_html(
+        [{"title": "Dev", "company": "Acme", "source": "ats:lever:acme", "match_score": None, "url": "https://acme.com/1"}]
+    )
+    assert "0/100" in html_body

@@ -310,7 +310,7 @@ def collect_hackernews_hiring(
                 sleep_fn=sleep_fn,
             )
             search_payload = search_resp.json()
-        except (httpx.HTTPError, ValueError) as exc:
+        except (httpx.HTTPError, httpx.InvalidURL, ValueError) as exc:
             logger.warning("Failed to search Hacker News hiring threads: %s", classify_http_error(exc))
             return []
 
@@ -330,7 +330,7 @@ def collect_hackernews_hiring(
                 sleep_fn=sleep_fn,
             )
             item_payload = item_resp.json()
-        except (httpx.HTTPError, ValueError) as exc:
+        except (httpx.HTTPError, httpx.InvalidURL, ValueError) as exc:
             logger.warning(
                 "Failed to fetch Hacker News thread %s: %s",
                 thread_id,

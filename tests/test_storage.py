@@ -125,3 +125,16 @@ def test_source_health_tracks_consecutive_zeros_and_resets_on_non_zero(tmp_path:
     )
     assert health3["linkedin"]["consecutive_zeros"] == 0
     assert health3["ats"]["consecutive_zeros"] == 0
+
+
+def test_store_load_tolerates_non_numeric_source_health_values(tmp_path: Path) -> None:
+    seen_file = tmp_path / "seen_jobs.json"
+    seen_file.write_text(
+        json.dumps({"_source_health": {"ats": {"raw": "bad", "consecutive_zeros": None}}}),
+        encoding="utf-8",
+    )
+
+    store = SeenJobsStore(seen_file)
+    health = store.get_source_health()
+    assert health["ats"]["raw"] == 0
+    assert health["ats"]["consecutive_zeros"] == 0

@@ -450,3 +450,114 @@ def test_processor_falls_back_to_gemma_with_fenced_json(tmp_path: Path) -> None:
         ("gemini-3.6-flash", "application/json"),
         ("gemma-4-26b-a4b-it", None),
     ]
+
+
+def test_processor_handles_truncated_non_json_prose_fences_and_partial_batches(tmp_path: Path) -> None:
+    seen_file = tmp_path / "seen_jobs.json"
+    seen_file.write_text("{}", encoding="utf-8")
+
+    partial_payload = BatchEvaluationResponse(
+        evaluations=[
+            JobEvaluation(
+                job_id="j-valid",
+                is_legitimate=True,
+                scam_reason="",
+                match_score=88,
+                direct_apply_url="https://careers.acme.com/j-valid",
+                one_line_summary="Strong match.",
+            ),
+            JobEvaluation(
+                job_id="j-unknown-id",
+                is_legitimate=True,
+                scam_reason="",
+                match_score=95,
+                direct_apply_url="https://careers.acme.com/unknown",
+                one_line_summary="Should be ignored.",
+            ),
+        ]
+    )
+
+    calls: list[str] = []
+
+    class _EdgeModels:
+        def generate_content(self, *, model: str, contents: str, config: Any) -> Any:
+            calls.append(model)
+            if model == "gemini-3.5-flash-lite":
+                return SimpleNamespace(text='{"evaluations": [{"job_id": "j-valid"')  # truncated JSON
+            if model == "gemini-2.5-flash":
+                return SimpleNamespace(text='{"evaluations": []}')  # empty evaluations
+            return SimpleNamespace(
+                text=f"Here is the evaluation:\n```json\n{partial_payload.model_dump_json()}\n```\nDone."
+            )
+
+    class _EdgeClient:
+        models = _EdgeModels()
+
+    processor = JobProcessor(
+        config={
+            "scoring": {
+                "min_match_score": 70,
+                "gemini_model": "gemini-3.5-flash-lite",
+                "fallback_models": ["gemini-2.5-flash", "gemma-4-26b-a4b-it"],
+            }
+        },
+        seen_path=seen_file,
+        client=_EdgeClient(),
+        sleep_fn=lambda _: None,
+        verify_urls=False,
+    )
+
+    jobs = [
+        _job("j-valid"),
+        _job("j-missing-from-llm"),
+    ]
+    accepted = processor.process(jobs, save_seen=True)
+    assert [j["job_id"] for j in accepted] == ["j-valid"]
+    assert calls == ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemma-4-26b-a4b-it"]
+    # Only evaluated jobs should be marked seen; missing item is not marked seen.
+    assert processor.store.has_seen(_job("j-valid")) is True
+    assert processor.store.has_seen(_job("j-missing-from-llm")) is False
+
+
+def test_processor_tolerates_null_and_missing_job_fields(tmp_path: Path) -> None:
+    seen_file = tmp_path / "seen_jobs.json"
+    seen_file.write_text("{}", encoding="utf-8")
+
+    payload = BatchEvaluationResponse(
+        evaluations=[
+            JobEvaluation(
+                job_id="null-1",
+                is_legitimate=True,
+                scam_reason="",
+                match_score=80,
+                direct_apply_url="",
+                one_line_summary="Good fit.",
+            )
+        ]
+    )
+
+    processor = JobProcessor(
+        config={"scoring": {"min_match_score": 70}},
+        seen_path=seen_file,
+        client=_FakeClient(payload),
+        sleep_fn=lambda _: None,
+        verify_urls=False,
+    )
+
+    malformed_jobs: list[Any] = [
+        "not-a-dict",
+        {
+            "id": "null-1",
+            "title": "Backend Engineer",
+            "company": None,
+            "location": None,
+            "source": None,
+            "url": None,
+            "posted_at": None,
+            "description": None,
+        },
+    ]
+    accepted = processor.process(malformed_jobs, save_seen=True)
+    assert len(accepted) == 1
+    assert accepted[0]["job_id"] == "null-1"
+    assert accepted[0]["company"] == ""
