@@ -99,10 +99,10 @@ telegram_channels:
   - mentorsetu
   - VamsiBhavaniChannel
   - dot_aware                    
-  - jobs_and_internships_updates 
-  - goyalarsh                    
+  - jobs_and_internships_updates               
   - vijaykushal                  
   - codingsolution_IT
+  - careersat.tech
 
 # Company ATS board configurations.
 # Supported types: greenhouse | lever | ashby
@@ -111,9 +111,6 @@ ats_boards:
   - type: greenhouse
     company_name: Razorpay
     slug: razorpaysoftwareprivatelimited
-  - type: lever
-    company_name: CRED
-    slug: cred
 
 startup_sites:
   enabled: false
@@ -130,7 +127,7 @@ remoteok:
   enabled: true
 
 scoring:
-  min_match_score: 70
+  min_match_score: 75
   gemini_model: gemini-3.5-flash-lite
   fallback_models:
     - gemini-3.1-flash-lite
