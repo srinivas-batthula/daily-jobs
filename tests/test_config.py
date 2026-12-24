@@ -21,7 +21,7 @@ def test_load_project_config() -> None:
     ]
     assert cfg.locations == ["Hyderabad", "Remote", "Bengaluru", "Chennai"]
     assert cfg.candidate.name == "Srinivas Batthula"
-    assert cfg.scoring.min_match_score == 70
+    assert cfg.scoring.min_match_score == 75
     assert len(cfg.ats_boards) >= 1
     assert len(cfg.telegram_channels) >= 1
     assert {b.type for b in cfg.ats_boards}.issubset({"greenhouse", "lever", "ashby"})
