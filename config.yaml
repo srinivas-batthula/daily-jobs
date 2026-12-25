@@ -10,8 +10,8 @@ target_roles:
 locations:
   - Hyderabad
   - Remote
-  - Bengaluru
-  - Chennai
+  # - Bengaluru
+  # - Chennai
 
 candidate:
   name: Srinivas Batthula
