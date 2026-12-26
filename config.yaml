@@ -121,10 +121,10 @@ startup_sites:
   #   hiringcafe: memo23/hiring-cafe-scraper
 
 hackernews:
-  enabled: true
+  enabled: false
 
 remoteok:
-  enabled: true
+  enabled: false
 
 scoring:
   min_match_score: 75
