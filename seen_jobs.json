@@ -1,696 +1,741 @@
 {
-  "5176d146ed73c73ca1aef684": {
-    "title": "🚨",
-    "company": "@freshershunt",
-    "source": "telegram:freshershunt",
-    "url": "https://play.google.com/store/apps/details?id=com.appsapien.freshershunt&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dapp_install",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
+  "ca9c76cb5d844eee2c6965b8": {
+    "title": "👨‍💻",
+    "company": "@fresheroffcampus",
+    "source": "telegram:fresheroffcampus",
+    "url": "http://B.Tech/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961106+00:00",
     "match_score": 0
   },
-  "c782f8a3b5edb616061b8481": {
+  "ad60c51fb8c983af3831e1b3": {
+    "title": "👨‍💻",
+    "company": "@fresheroffcampus",
+    "source": "telegram:fresheroffcampus",
+    "url": "http://B.Tech/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961106+00:00",
+    "match_score": 0
+  },
+  "50581e0889dbd51e18afca03": {
+    "title": "Company -",
+    "company": "@mentorsetu",
+    "source": "telegram:mentorsetu",
+    "url": "http://Abacus.AI/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961106+00:00",
+    "match_score": 0
+  },
+  "ba7e756c10f883076630c961": {
     "title": "🚶",
     "company": "@job4fresherss",
     "source": "telegram:job4fresherss",
     "url": "https://job4freshers.co.in/coronis-ajuba-walk-in-drive-chennai-ar-voice/?tg=list",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
     "match_score": 0
   },
-  "92c922a664321c86b99698ec": {
-    "title": "⏰",
-    "company": "@job4fresherss",
-    "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/indian-army-sports-quota-recruitment/?tg=rem",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "66e22d12c827e532d8bbbfd5": {
-    "title": "⏰",
-    "company": "@job4fresherss",
-    "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/uksssc-sub-inspector-recruitment/?tg=rem",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "d33d2c784c63983f349bea52": {
-    "title": "🚨",
-    "company": "@freshershunt",
-    "source": "telegram:freshershunt",
-    "url": "https://freshershunt.in/tcs-nqt/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 85
-  },
-  "c9c873fa1715351688837209": {
-    "title": "Python Developer",
-    "company": "Loyalty Juggernaut",
-    "source": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4506529707",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 90
-  },
-  "ced8f4e494fafa696f8992da": {
-    "title": "Software Engineer - I / II(Java)",
-    "company": "AbhiBus",
-    "source": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4507384168",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 95
-  },
-  "77b0ecc3828eb7ce15099478": {
-    "title": "Senior Java Software Engineer",
-    "company": "Artech",
-    "source": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4506519422",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 40
-  },
-  "f31050517ea1161cf174c428": {
-    "title": "Software Engineering LMTS - Backend Distributed Systems",
-    "company": "Salesforce",
-    "source": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4480975904",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 60
-  },
-  "ae7332a9404fe0d138680221": {
-    "title": "Senior API Engineer",
-    "company": "Sriven Systems Inc.",
-    "source": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4507361675",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 40
-  },
-  "5e0ca8c33ef87cc9ebe65664": {
-    "title": "Senior Backend & Systems Engineer",
-    "company": "8th Element",
-    "source": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4506533552",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 40
-  },
-  "47f85f670ac8444d18f81e6a": {
-    "title": "Lead Software Engineer/Guidewire",
-    "company": "The Hartford India",
-    "source": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4505702034",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 20
-  },
-  "db541ad330d149a79b8f3a17": {
-    "title": "The Core Engineering - Payments Tech - Associate - Hyderabad",
-    "company": "Goldman Sachs",
-    "source": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4499355098",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 80
-  },
-  "8eea82a0e10dbfcfc2e1a565": {
-    "title": "Software Engineer",
-    "company": "Microsoft",
-    "source": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4507376935",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 90
-  },
-  "7f3c5ca7595b09460574e231": {
-    "title": "Product Developer, Sr",
-    "company": "Epicor",
-    "source": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4446815598",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 60
-  },
-  "52f5ab60f7d4df83e201d05c": {
-    "title": "𝗙𝗼𝗹𝗹𝗼𝘄 𝗨𝘀 𝗼𝗻 𝗢𝘂𝗿 𝗦𝗼𝗰𝗶𝗮𝗹 𝗠𝗲𝗱𝗶𝗮 𝗛𝗮𝗻𝗱𝗹𝗲𝘀",
-    "company": "@freshershunt",
-    "source": "telegram:freshershunt",
-    "url": "https://www.instagram.com/channel/AbaM1FRuQQsdx6kV/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "12fc79fb0f5d339d97b5e3cd": {
-    "title": "🚨",
-    "company": "@freshershunt",
-    "source": "telegram:freshershunt",
-    "url": "https://freshershunt.in/jio-off-campus-drive-2027/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 95
-  },
-  "267682e177e163b6dc82925f": {
-    "title": "⏰",
-    "company": "@job4fresherss",
-    "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/muthoot-finance-walk-in-jaipur/?tg=rem",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "9f31a7ac94af94b8625f4388": {
-    "title": "Medline Recruitment 2027 – Assoc Developer Analyst IT",
-    "company": "@offcampusjobs4u",
-    "source": "telegram:offcampusjobs4u",
-    "url": "https://offcampusjobs4u.com/medline-recruitment-2027-assoc-developer-analyst-it/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 85
-  },
-  "0b90953085a49720141f8544": {
-    "title": "🏢",
-    "company": "@job4fresherss",
-    "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/muthoot-finance-walk-in-jaipur/?tg=c4",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "77efd055a8b52320116996fe": {
-    "title": "🚨",
-    "company": "@freshershunt",
-    "source": "telegram:freshershunt",
-    "url": "https://freshershunt.in/microsoft-apprenticeship-2027/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 90
-  },
-  "a7cbdec82fa55f96e6951269": {
-    "title": "🎥",
-    "company": "@job4fresherss",
-    "source": "telegram:job4fresherss",
-    "url": "https://www.youtube.com/watch?v=x7TwYCCisxc&feature=youtu.be",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "ee49c98cae607bb1d3050c08": {
-    "title": "⏰",
-    "company": "@job4fresherss",
-    "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/meity-scientist-b-recruitment/?tg=rem",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 60
-  },
-  "887587bcd9acc9e0627a76bd": {
-    "title": "UPS Recruitment 2027 – Applications Devt Associate",
-    "company": "@offcampusjobs4u",
-    "source": "telegram:offcampusjobs4u",
-    "url": "https://offcampusjobs4u.com/ups-recruitment-2027-applications-devt-associate/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 85
-  },
-  "3de0f06dc0440fc05d06f709": {
-    "title": "⏰",
-    "company": "@job4fresherss",
-    "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/eclerx-walk-in-airoli/?tg=rem",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 10
-  },
-  "00f888ca3cc8074bd4aaa05f": {
+  "6a14e283bb264dfbae7de565": {
     "title": "🚨",
     "company": "@freshershunt",
     "source": "telegram:freshershunt",
     "url": "https://freshershunt.in/amazon-go-ai-associate-2027/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
     "match_score": 40
   },
-  "e363729dd5284f5fbe599a7f": {
-    "title": "Organization Name:  Central Reserve Police Force (CRPF)",
-    "company": "@job4fresherss",
-    "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/crpf-paramedical-staff-recruitment/?tg=c3",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "0ea0b14392b0ab744aedc6d9": {
-    "title": "Loyalty Juggernaut Hiring:",
-    "company": "@VamsiBhavaniChannel",
-    "source": "telegram:VamsiBhavaniChannel",
-    "url": "https://www.linkedin.com/jobs/view/4506529707",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 75
-  },
-  "c43a565939ee35db3ed4dbe6": {
-    "title": "Cardinal Health Hiring:",
-    "company": "@VamsiBhavaniChannel",
-    "source": "telegram:VamsiBhavaniChannel",
-    "url": "https://www.linkedin.com/jobs/view/4496485705",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 85
-  },
-  "dc81efb68efcd1c5c466ad51": {
-    "title": "PayPal Hiring:",
-    "company": "@VamsiBhavaniChannel",
-    "source": "telegram:VamsiBhavaniChannel",
-    "url": "https://www.linkedin.com/jobs/view/4507362588",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 80
-  },
-  "bcb09454d0e0c4b76db84bdf": {
-    "title": "HARMAN Recruitment 2027 – Associate Engineer Dot Net Developer",
-    "company": "@offcampusjobs4u",
-    "source": "telegram:offcampusjobs4u",
-    "url": "https://offcampusjobs4u.com/harman-recruitment-2027-associate-engineer-dot-net-developer/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 85
-  },
-  "c6edb7981f10805f52875c42": {
+  "7cae9164a9f4675ee1966e33": {
     "title": "🚨",
     "company": "@freshershunt",
     "source": "telegram:freshershunt",
-    "url": "https://freshershunt.in/red-hat-apprenticeship-2027/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 90
+    "url": "https://freshershunt.in/tcs-nqt/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 60
   },
-  "8000697bfa10c55017a07484": {
+  "4e3be1532a7750329ade1c08": {
+    "title": "Java Backend Developer",
+    "company": "Talent Destination",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505003550",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 85
+  },
+  "6c815c7b35d014b1d78ddc1b": {
+    "title": "SDE-II, Alexa Subscriptions Growth",
+    "company": "Amazon",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4474553332",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 45
+  },
+  "5ed8ffa8ba273c4d8d4c326e": {
+    "title": "Software Development Engineer II, FinTech",
+    "company": "Amazon",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4497029988",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 45
+  },
+  "697b3c5702cee9a5eae994db": {
+    "title": "Senior Developer - Java [T500-27720]",
+    "company": "CIBC India",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4507582081",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 30
+  },
+  "7637af08eb36a14e1dc6e34e": {
+    "title": "Python Developer –  (7+ Years Experience Immediate Joiner)",
+    "company": "Swarnasky Technologies",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505750158",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 30
+  },
+  "ec0eb83a0efc6bedf7660f80": {
+    "title": "Senior Software Engineer - Backend, Cloud & AI",
+    "company": "Microsoft",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4474191322",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 30
+  },
+  "14b0d8a04466313d51694296": {
+    "title": "Senior Platform Software Engineer",
+    "company": "Oracle",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4490852545",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 30
+  },
+  "98d74b0a4e6b786343dce618": {
+    "title": "Application Engineer - II",
+    "company": "Vanguard India",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4499386549",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 50
+  },
+  "61686172482764758850ae0f": {
+    "title": "Senior Python Gen AI Developer",
+    "company": "Persistent Systems",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506749051",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 35
+  },
+  "447f322fda9a9b5c6700ac3f": {
+    "title": "Application Engineer - III AEP-BPM Complex Operations team PWTech",
+    "company": "Vanguard",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4504818980",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 40
+  },
+  "3fce1eb0250c2034ea8711b4": {
+    "title": "Happy new year to all of you !",
+    "company": "@fresheroffcampus",
+    "source": "telegram:fresheroffcampus",
+    "url": "https://t.me/fresheroffcampus/18623",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 0
+  },
+  "5a2c8861643ada4d765f5ce2": {
+    "title": "🎉",
+    "company": "@mentorsetu",
+    "source": "telegram:mentorsetu",
+    "url": "https://t.me/mentorsetu/3782",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 0
+  },
+  "3bc873c22e4b06cb131598cd": {
+    "title": "𝗙𝗼𝗹𝗹𝗼𝘄 𝗨𝘀 𝗼𝗻 𝗢𝘂𝗿 𝗦𝗼𝗰𝗶𝗮𝗹 𝗠𝗲𝗱𝗶𝗮 𝗛𝗮𝗻𝗱𝗹𝗲𝘀",
+    "company": "@freshershunt",
+    "source": "telegram:freshershunt",
+    "url": "https://www.instagram.com/channel/AbaM1FRuQQsdx6kV/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 0
+  },
+  "3edd62caf1c650ed8fc433bc": {
+    "title": "Happy New Year, Job4Freshers Family!",
+    "company": "@job4fresherss",
+    "source": "telegram:job4fresherss",
+    "url": "https://t.me/job4fresherss/21238",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 0
+  },
+  "12bccd9cba43af75dcd66030": {
+    "title": "🚨",
+    "company": "@freshershunt",
+    "source": "telegram:freshershunt",
+    "url": "https://freshershunt.in/tata-communications-off-campus-drive-2027/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 50
+  },
+  "a812b522fd4ce5ed7ecab00b": {
     "title": "🏢",
     "company": "@job4fresherss",
     "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/eclerx-walk-in-airoli/?tg=c4",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 10
+    "url": "https://job4freshers.co.in/motilal-oswal-walk-in-chennai/?tg=c4",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 0
   },
-  "fac7637328d444328bba2758": {
-    "title": "This Challenge is being hosted on Internshala, make sure to register ASAP! and increase chances of Internship Opportunit",
+  "ac4e87755e52915f5654f8c9": {
+    "title": "YASH Technologies Recruitment 2026 | Associate SQA | Pune",
+    "company": "@offcampusjobs4u",
+    "source": "telegram:offcampusjobs4u",
+    "url": "https://offcampusjobs4u.com/yash-technologies-recruitment-2026-associate-process-excellence-sqa-pune/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 55
+  },
+  "c2ca3cbac99929a82c3ffb85": {
+    "title": "Company name: Philips",
     "company": "@jobs_and_internships_updates",
     "source": "telegram:jobs_and_internships_updates",
-    "url": "https://internshala.com/tata-crucible-campus-quiz",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
+    "url": "https://philips.wd3.myworkdayjobs.com/jobs-and-careers/job/Chennai-ex-Madras/Intern----Software-developer_594774/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 90
+  },
+  "77462fd50d5eda27db23b012": {
+    "title": "🎥",
+    "company": "@job4fresherss",
+    "source": "telegram:job4fresherss",
+    "url": "https://www.youtube.com/watch?v=w8r_rQlnkLU&feature=youtu.be",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 0
+  },
+  "923ac574ff4c9dcc2f228b4f": {
+    "title": "🚨",
+    "company": "@freshershunt",
+    "source": "telegram:freshershunt",
+    "url": "https://freshershunt.in/labcorp-internship-2027/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 55
+  },
+  "981f2dc2b0faa58614d2599d": {
+    "title": "🚨",
+    "company": "@freshershunt",
+    "source": "telegram:freshershunt",
+    "url": "https://freshershunt.in/internshala-internship-2027/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 85
+  },
+  "d4cbf20cac98ca08f7b93d66": {
+    "title": "Organization Name:  Madhya Pradesh Public Service Commission (MPPSC), Indore",
+    "company": "@job4fresherss",
+    "source": "telegram:job4fresherss",
+    "url": "https://job4freshers.co.in/mppsc-state-service-recruitment/?tg=c3",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 0
+  },
+  "8bb5a147758dbe0ee7b51bd9": {
+    "title": "Equifax Recruitment 2026 Hiring For Software Engineer Role - Apply Now",
+    "company": "@offcampusjobs4u",
+    "source": "telegram:offcampusjobs4u",
+    "url": "https://offcampusjobs4u.com/equifax-recruitment-2025-hiring-for-software-engineer-role/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 80
+  },
+  "e0eba5904adc23d4e1ce7f93": {
+    "title": "*₹20,000 AI Workshop for FREE, Don't Miss*",
+    "company": "@offcampusjobs4u",
+    "source": "telegram:offcampusjobs4u",
+    "url": "https://www.geeksforgeeks.org/build-with-codex",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 10
+  },
+  "b9e935342d322f5c7dc74581": {
+    "title": "🚨",
+    "company": "@freshershunt",
+    "source": "telegram:freshershunt",
+    "url": "https://freshershunt.in/johnson-controls-internship-2027/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 75
+  },
+  "576b2d641bf2e718f9d2ab29": {
+    "title": "🏢",
+    "company": "@job4fresherss",
+    "source": "telegram:job4fresherss",
+    "url": "https://job4freshers.co.in/zydus-walk-in-ankleshwar/?tg=c4",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
     "match_score": 30
   },
-  "5dc26607501a902cfbb019a6": {
+  "7e8e49df4a85617102773060": {
+    "title": "🏢",
+    "company": "@job4fresherss",
+    "source": "telegram:job4fresherss",
+    "url": "https://job4freshers.co.in/hexaware-walk-in-chennai/?tg=c4",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 10
+  },
+  "cce3519896804592d76aba1c": {
     "title": "🚨",
+    "company": "@freshershunt",
+    "source": "telegram:freshershunt",
+    "url": "https://freshershunt.in/newton-school-internship-2027/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 85
+  },
+  "28a5179baba708564a2ccde4": {
+    "title": "👨‍💻",
+    "company": "@fresheroffcampus",
+    "source": "telegram:fresheroffcampus",
+    "url": "https://www.fresheroffcampus.com/cognizant-off-campus-genc/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 50
+  },
+  "170b1b80d2c96bc3dd2dadcc": {
+    "title": "Dentsu Recruitment 2026 | Junior AI Video Editor | Bengaluru",
+    "company": "@offcampusjobs4u",
+    "source": "telegram:offcampusjobs4u",
+    "url": "https://offcampusjobs4u.com/dentsu-recruitment-2026-junior-ai-video-editor-bengaluru/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 30
+  },
+  "15fae44701b5dcbcc6348262": {
+    "title": "🏢",
+    "company": "@job4fresherss",
+    "source": "telegram:job4fresherss",
+    "url": "https://job4freshers.co.in/ibm-process-associate-order-management/?tg=c1",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 10
+  },
+  "930e7448a7b7a57aec5fd2ab": {
+    "title": "🚨",
+    "company": "@freshershunt",
+    "source": "telegram:freshershunt",
+    "url": "https://freshershunt.in/walmart-off-campus-drive-2027/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 60
+  },
+  "fd07bf14c2cace812f5f8da8": {
+    "title": "🏢",
+    "company": "@job4fresherss",
+    "source": "telegram:job4fresherss",
+    "url": "https://job4freshers.co.in/curriculum-associates-software-engineer-intern/?tg=c1",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 90
+  },
+  "94f2cbf911964dd8b9245229": {
+    "title": "⚠️",
     "company": "@freshershunt",
     "source": "telegram:freshershunt",
     "url": "https://freshershunt.in/pro/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
     "match_score": 0
   },
-  "420238ae36836a75df8f5d59": {
+  "f1453bb6153f948cba7d8a3b": {
     "title": "🏢",
     "company": "@job4fresherss",
     "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/microsoft-data-center-technician-job/?tg=c1",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 50
+    "url": "https://job4freshers.co.in/deloitte-contact-center-job/?tg=c1",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 15
   },
-  "d11b35ef66cee94465d1eb47": {
-    "title": "S&P Global Recruitment 2027 – Apprentice Jobs in Hyderabad",
+  "42d2a428e2ae7b8175562ab4": {
+    "title": "IQVIA Recruitment 2026 | Software Development Engineer 1 | Bangalore",
     "company": "@offcampusjobs4u",
     "source": "telegram:offcampusjobs4u",
-    "url": "https://offcampusjobs4u.com/sp-global-recruitment-2027-apprentice-hyderabad/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 80
-  },
-  "b205b7dfb91b0d6424a5426b": {
-    "title": "Krishan Kumar - Jobs & Internships Updates",
-    "company": "@jobs_and_internships_updates",
-    "source": "telegram:jobs_and_internships_updates",
-    "url": "https://internshala.com/tata-crucible-campus-quiz",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 30
-  },
-  "e704b99ba8d403329eafb40a": {
-    "title": "Internship Opportunity with Tata Group",
-    "company": "@jobs_and_internships_updates",
-    "source": "telegram:jobs_and_internships_updates",
-    "url": "https://internshala.com/tata-crucible-campus-quiz",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 30
-  },
-  "486bf595d4aca233cb09089d": {
-    "title": "🚨",
-    "company": "@freshershunt",
-    "source": "telegram:freshershunt",
-    "url": "https://freshershunt.in/ibm-internship-2027/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 95
-  },
-  "49bf0e1e629bb4b684c29f0b": {
-    "title": "⏰",
-    "company": "@job4fresherss",
-    "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/sagility-walk-in-drive-coimbatore-non-voice/?tg=rem",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "3e830ef59eaf313c17e9edc8": {
-    "title": "🏢",
-    "company": "@job4fresherss",
-    "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/applied-materials-careers/?tg=c1",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 75
-  },
-  "5c7fbf19fd0c42bc48a729d4": {
-    "title": "FIS Recruitment 2027 – Information Security Analyst",
-    "company": "@offcampusjobs4u",
-    "source": "telegram:offcampusjobs4u",
-    "url": "https://offcampusjobs4u.com/fis-recruitment-2027-information-security-analyst/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 60
-  },
-  "0251ca7d04ff99a41c742e77": {
-    "title": "Organization Name:  Railway Recruitment Cell (RRC), Eastern Railway, Kolkata",
-    "company": "@job4fresherss",
-    "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/rrc-eastern-railway-apprentice-recruitment/?tg=c3",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "0c8327f00798d23889835641": {
-    "title": "Don’t Go Into 2027 Without Seeing These 20 AI Moments",
-    "company": "@vijaykushal",
-    "source": "telegram:vijaykushal",
-    "url": "https://yt.openinapp.co/adxx1",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "9612e0bf7c5cf5152aa44c97": {
-    "title": "Company name: Labcorp",
-    "company": "@jobs_and_internships_updates",
-    "source": "telegram:jobs_and_internships_updates",
-    "url": "https://careers.labcorp.com/intern-data-programming/job/2637605",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
+    "url": "https://offcampusjobs4u.com/iqvia-recruitment-2026-software-development-engineer-1-bangalore/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
     "match_score": 90
   },
-  "cdc6e9192169b296515f9863": {
-    "title": "Company name: HBWSL",
-    "company": "@jobs_and_internships_updates",
-    "source": "telegram:jobs_and_internships_updates",
-    "url": "https://docs.google.com/forms/d/e/1FAIpQLSdT3b6Y_36i7Pv4GOehY-0EhaodgsTAYR-NLP32FZqBWFeV9w/viewform?pli=1",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 95
-  },
-  "f1114aaed1fda17ce32921fd": {
-    "title": "🔥",
-    "company": "@freshershunt",
-    "source": "telegram:freshershunt",
-    "url": "https://www.newtonschool.co/courses/data-science-ns-v8",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "2b10fd7c84737173b639094d": {
-    "title": "⏰",
+  "a8965cd1613e61be9fa0df29": {
+    "title": "Organization Name:  Indian Institute of Technology (IIT) Delhi",
     "company": "@job4fresherss",
     "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/billroth-hospitals-walk-in-drive-chennai/?tg=rem",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
+    "url": "https://job4freshers.co.in/iit-delhi-non-teaching-recruitment/?tg=c3",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 25
+  },
+  "f2eb7416e788e92047f1413e": {
+    "title": "🏢",
+    "company": "@job4fresherss",
+    "source": "telegram:job4fresherss",
+    "url": "https://job4freshers.co.in/thermo-fisher-scientist-i-molecular-biology/?tg=c1",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
     "match_score": 0
   },
-  "76db820cec9d3e263e7b29f4": {
-    "title": "Brillio Recruitment 2027 – Associate Engineer Jobs",
+  "43ac6df7fdc7fdfbfa7c63a3": {
+    "title": "NTT DATA Recruitment 2026 | Technical Service Desk | Coimbatore",
     "company": "@offcampusjobs4u",
     "source": "telegram:offcampusjobs4u",
-    "url": "https://offcampusjobs4u.com/brillio-recruitment-2027-associate-engineer-network/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 85
+    "url": "https://offcampusjobs4u.com/ntt-data-recruitment-2026-technical-service-desk-coimbatore/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 10
   },
-  "7e322d14d3ed65286a066534": {
-    "title": "⏰",
-    "company": "@job4fresherss",
-    "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/bajaj-capital-walk-in-drive-kolkata/?tg=rem",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "7a47355a6944a745afd7fb2b": {
+  "3ab74a411c6700aea79862cd": {
     "title": "🚨",
     "company": "@freshershunt",
     "source": "telegram:freshershunt",
-    "url": "https://freshershunt.in/sutherland-campus-associate-2027/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 50
+    "url": "https://freshershunt.in/equifax-off-campus-drive-2027/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 85
   },
-  "425f7e8b4a9b65ce78760579": {
+  "a4152b320f7b6ea604cead7f": {
     "title": "⏰",
     "company": "@job4fresherss",
     "source": "telegram:job4fresherss",
-    "url": "https://7.ai/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "bd26afdf36a4e5d9e56bb23b": {
-    "title": "🏢",
-    "company": "@job4fresherss",
-    "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/qualcomm-system-engineer/?tg=c1",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 100
-  },
-  "08c9bc0bfc75418917e58c43": {
-    "title": "🌐",
-    "company": "@freshershunt",
-    "source": "telegram:freshershunt",
-    "url": "https://freshershunt.in/mercor-jobs/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 70
-  },
-  "443fb91adc2833482be6317c": {
-    "title": "Blue Yonder Recruitment 2027 – Technical Consultant Cloud",
-    "company": "@offcampusjobs4u",
-    "source": "telegram:offcampusjobs4u",
-    "url": "https://offcampusjobs4u.com/blue-yonder-recruitment-2027-technical-consultant-cloud/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 80
-  },
-  "ed3e3314f7d3866ca3339a6f": {
-    "title": "⏰",
-    "company": "@job4fresherss",
-    "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/tech-mahindra-content-moderator-walk-in/?tg=rem",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "b4a5d35435ce9b267fc5923c": {
-    "title": "WE HIRING | Software Engineers",
-    "company": "@mentorsetu",
-    "source": "telegram:mentorsetu",
-    "url": "https://t.me/mentorsetu/3767",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
+    "url": "https://job4freshers.co.in/mpmkvvcl-apprentice-recruitment/?tg=rem",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
     "match_score": 20
   },
-  "e61957a828f12209a652b56c": {
-    "title": "Role - INTERNSHIP",
-    "company": "@mentorsetu",
-    "source": "telegram:mentorsetu",
-    "url": "https://t.me/mentorsetu/3766",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "0ec1218a7cf48cbc4aca3f0c": {
-    "title": "🏢",
+  "2c086ce93f1d4dfe888181ec": {
+    "title": "⏰",
     "company": "@job4fresherss",
     "source": "telegram:job4fresherss",
-    "url": "https://job4freshers.co.in/firstsource-walk-in-bengaluru/?tg=c4",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
+    "url": "https://job4freshers.co.in/drdo-apprentice-recruitment-arde-pune/?tg=rem",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 20
   },
-  "ffd63a9c31e725f59469c9d9": {
-    "title": "Company - Livekeeping",
-    "company": "@mentorsetu",
-    "source": "telegram:mentorsetu",
-    "url": "https://t.me/mentorsetu/3765",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
+  "aa0030de42444b312e323c36": {
+    "title": "🔥",
+    "company": "@offcampusjobs4u",
+    "source": "telegram:offcampusjobs4u",
+    "url": "http://europestartupjobs.com/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 40
   },
-  "38824db4f3990ab8f83765f8": {
-    "title": "Company - Kovaan",
-    "company": "@mentorsetu",
-    "source": "telegram:mentorsetu",
-    "url": "https://t.me/mentorsetu/3764",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
+  "27b07339cebaa68b17d74937": {
+    "title": "Intel Recruitment 2026 | AI Model Optimisation Engineer | Bangalore",
+    "company": "@offcampusjobs4u",
+    "source": "telegram:offcampusjobs4u",
+    "url": "https://offcampusjobs4u.com/intel-recruitment-2026-ai-model-optimisation-engineer-bangalore/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 75
   },
-  "3ace3b48fb932bd555a6269e": {
-    "title": "Company - Beyobo",
-    "company": "@mentorsetu",
-    "source": "telegram:mentorsetu",
-    "url": "https://t.me/mentorsetu/3763",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "de82d1ef99c0de5fd6c75bc1": {
-    "title": "Company - Godubdub",
-    "company": "@mentorsetu",
-    "source": "telegram:mentorsetu",
-    "url": "https://t.me/mentorsetu/3762",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
-  },
-  "751389485b4188d30d31bda8": {
+  "459d41df09ca2c7242f941ba": {
     "title": "🚨",
     "company": "@freshershunt",
     "source": "telegram:freshershunt",
     "url": "https://freshershunt.in/infosys-off-campus-drive-2027/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 65
-  },
-  "399b00f4f3f1dd339cca958d": {
-    "title": "🚀",
-    "company": "@offcampusjobs4u",
-    "source": "telegram:offcampusjobs4u",
-    "url": "https://www.geeksforgeeks.org/build-with-codex",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
     "match_score": 80
   },
-  "eebec73090fc3a1c29d4a8f6": {
-    "title": "KLA Recruitment 2027 – Engineer, Software & Systems",
-    "company": "@offcampusjobs4u",
-    "source": "telegram:offcampusjobs4u",
-    "url": "https://offcampusjobs4u.com/kla-recruitment-2027-engineer-software-systems/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 85
+  "65b0cd6759878c28ed3a95f9": {
+    "title": "*Apply to Halluminate AI fellowship to get:*",
+    "company": "@vijaykushal",
+    "source": "telegram:vijaykushal",
+    "url": "https://www.halluminate.ai/research/fellowship",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 90
   },
-  "885acbf5198c1381b06eeef8": {
-    "title": "6 - 12 Lakhs is the entry salary for a fresher Data Scientist with AI & DS skills!",
-    "company": "@freshershunt",
-    "source": "telegram:freshershunt",
-    "url": "https://www.masaischool.com/global-connect",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
+  "b086e54bc32f6dcba43c7986": {
+    "title": "⏰",
+    "company": "@job4fresherss",
+    "source": "telegram:job4fresherss",
+    "url": "https://job4freshers.co.in/iocl-apprentice-recruitment-digboi/?tg=rem",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 10
+  },
+  "d2c62e8eefeba678e75b4f2d": {
+    "title": "MentorSetu Premium – Session Announcement",
+    "company": "@mentorsetu",
+    "source": "telegram:mentorsetu",
+    "url": "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLScLFW1bUgdNTayIXA-P-9LaziuZCc2I2HB_ftdd1AN-agJXgA%2Fviewform%3Fusp%3Dsend_form&followup=https%3A%2F%2Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLScLFW1bUgdNTayIXA-P-9LaziuZCc2I2HB_ftdd1AN-agJXgA%2Fviewform%3Fusp%3Dsend_form&ltmpl=forms&osid=1&passive=1209600&service=wise&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1965341914%3A1798769832421713",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
     "match_score": 0
   },
-  "984e5e273f7171777d155a6b": {
-    "title": "Rolls-Royce Internship 2027 – Product Cost Work Intern",
+  "445f3bc35d04a0b153f2c8f5": {
+    "title": "BIG UPDATE FOR MENTORSETU COMMUNITY!",
+    "company": "@mentorsetu",
+    "source": "telegram:mentorsetu",
+    "url": "https://razorpay.me/@Codelura",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 0
+  },
+  "4166dbe813a03495c52ea768": {
+    "title": "⏰",
+    "company": "@job4fresherss",
+    "source": "telegram:job4fresherss",
+    "url": "https://job4freshers.co.in/tifr-hyderabad-recruitment/?tg=rem",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 30
+  },
+  "785ebbcc654c94b068d5a3c5": {
+    "title": "Swiss Re Recruitment 2026 | Apprentice | Bangalore",
     "company": "@offcampusjobs4u",
     "source": "telegram:offcampusjobs4u",
-    "url": "https://offcampusjobs4u.com/rolls-royce-internship-2027-product-cost-work/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
+    "url": "https://offcampusjobs4u.com/swiss-re-recruitment-2026-apprentice-bangalore/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 50
+  },
+  "4bbcd4b3b7dfebe3cbf311c5": {
+    "title": "🇮🇳",
+    "company": "@job4fresherss",
+    "source": "telegram:job4fresherss",
+    "url": "https://job4freshers.co.in/meity-scientist-b-recruitment/?tg=list",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
     "match_score": 40
   },
-  "5a76103f0d375e576716de8e": {
+  "98ccda4bdae4a0a11e0387c3": {
     "title": "🚨",
     "company": "@freshershunt",
     "source": "telegram:freshershunt",
     "url": "https://freshershunt.in/cognizant-service-desk-off-campus-2027/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 20
+  },
+  "6f5305a93859ac8ff02b51ad": {
+    "title": "⏰",
+    "company": "@job4fresherss",
+    "source": "telegram:job4fresherss",
+    "url": "https://job4freshers.co.in/teleperformance-walk-in-drive-bengaluru-email/?tg=rem",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 10
+  },
+  "4b172302a12d517603c3d459": {
+    "title": "Barclays Recruitment 2026 | Quality Assurance Analyst | Chennai",
+    "company": "@offcampusjobs4u",
+    "source": "telegram:offcampusjobs4u",
+    "url": "https://offcampusjobs4u.com/barclays-recruitment-2026-quality-assurance-analyst-chennai/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 50
+  },
+  "e3ebd54cc9e96aed9b4e0aa2": {
+    "title": "👨‍💻",
+    "company": "@fresheroffcampus",
+    "source": "telegram:fresheroffcampus",
+    "url": "https://www.fresheroffcampus.com/kyndryl-off-campus/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
     "match_score": 30
   },
-  "875bbe058f81b76e8b7e28c6": {
+  "e0a1c25e5ea89671473aa8c2": {
+    "title": "🏢",
+    "company": "@job4fresherss",
+    "source": "telegram:job4fresherss",
+    "url": "https://job4freshers.co.in/deloitte-hyderabad-jobs/?tg=c5",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 30
+  },
+  "ace5d9f699e6039292bab1a6": {
     "title": "🚀",
     "company": "@freshershunt",
     "source": "telegram:freshershunt",
     "url": "https://unstop.com/competitions/1839992/register",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
     "match_score": 0
   },
-  "48587fa489d8cbba63a3a0e1": {
-    "title": "HPE Recruitment 2027 – Software Developer Jobs in Bangalore",
+  "c57015e0077a21e98e246382": {
+    "title": "⏰",
+    "company": "@job4fresherss",
+    "source": "telegram:job4fresherss",
+    "url": "https://job4freshers.co.in/kea-ao-aao-recruitment/?tg=rem",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 10
+  },
+  "4303d094868e44fa109c232f": {
+    "title": "Company - KreditBee",
+    "company": "@mentorsetu",
+    "source": "telegram:mentorsetu",
+    "url": "https://t.me/mentorsetu/3779",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 25
+  },
+  "8e35cbdcb21d9a8b521186a0": {
+    "title": "Company - Rupeek Capital",
+    "company": "@mentorsetu",
+    "source": "telegram:mentorsetu",
+    "url": "https://t.me/mentorsetu/3778",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 25
+  },
+  "b17f2cf71e503912123621ad": {
+    "title": "Eaton Recruitment 2027 – Engineer Data Management",
     "company": "@offcampusjobs4u",
     "source": "telegram:offcampusjobs4u",
-    "url": "https://offcampusjobs4u.com/hpe-recruitment-2027-software-developer/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
+    "url": "https://offcampusjobs4u.com/eaton-recruitment-2027-engineer-data-management/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 55
+  },
+  "c88a8098318d54c311c3c924": {
+    "title": "Company - RightLadder Technologies",
+    "company": "@mentorsetu",
+    "source": "telegram:mentorsetu",
+    "url": "https://t.me/mentorsetu/3776",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 85
+  },
+  "1737a336c2c3f4893e149125": {
+    "title": "Company - Hoi",
+    "company": "@mentorsetu",
+    "source": "telegram:mentorsetu",
+    "url": "https://t.me/mentorsetu/3775",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 30
+  },
+  "7267f3f1df412d5a2cd5a128": {
+    "title": "Company - Nxtwave",
+    "company": "@mentorsetu",
+    "source": "telegram:mentorsetu",
+    "url": "https://t.me/mentorsetu/3774",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 35
+  },
+  "ac7d92b6bda5d8081c3db44e": {
+    "title": "🚀",
+    "company": "@mentorsetu",
+    "source": "telegram:mentorsetu",
+    "url": "https://codelura.com/career/jobs/internships/associate-software-engineer-red-hat",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
     "match_score": 90
   },
-  "0967ed758a99094ba119ed7b": {
+  "d4c8747657b448301e21d468": {
     "title": "🚨",
     "company": "@freshershunt",
     "source": "telegram:freshershunt",
     "url": "https://freshershunt.in/deloitte-off-campus-drive-2027/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 35
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 40
   },
-  "f351d4ca05a1e5984fc00945": {
-    "title": "🚨",
-    "company": "@freshershunt",
-    "source": "telegram:freshershunt",
-    "url": "https://play.google.com/store/apps/details?id=com.appsapien.freshershunt&referrer=utm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dapp_install",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 0
+  "2deca5f3630d89fc3b9ad133": {
+    "title": "Company - iOPEX",
+    "company": "@mentorsetu",
+    "source": "telegram:mentorsetu",
+    "url": "https://t.me/mentorsetu/3772",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 80
   },
-  "eeb93a3dbd8251fbe94243d7": {
-    "title": "JPMorgan Chase Recruitment 2027 – Business Management Analyst",
+  "c38bcd073c1b9d8aa1eed64a": {
+    "title": "Company - Pocket Fm",
+    "company": "@mentorsetu",
+    "source": "telegram:mentorsetu",
+    "url": "https://t.me/mentorsetu/3771",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 75
+  },
+  "dcfd784d013a19a59a5d2e23": {
+    "title": "🚀",
+    "company": "@mentorsetu",
+    "source": "telegram:mentorsetu",
+    "url": "https://codelura.com/career/jobs/full-time/software-developer-engineer-jio",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 85
+  },
+  "ba5d69a40cd788bae921337a": {
+    "title": "💼",
+    "company": "@fresheroffcampus",
+    "source": "telegram:fresheroffcampus",
+    "url": "https://www.fresheroffcampus.com/iqvia-off-campus-hiring/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 85
+  },
+  "6c67e0fe1dd46611b617c36d": {
+    "title": "Company - Hummingbird Web Solutions Pvt. Ltd",
+    "company": "@mentorsetu",
+    "source": "telegram:mentorsetu",
+    "url": "https://t.me/mentorsetu/3769",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 85
+  },
+  "24879e7d7dea813936afbf30": {
+    "title": "Company - Kalvium",
+    "company": "@mentorsetu",
+    "source": "telegram:mentorsetu",
+    "url": "https://t.me/mentorsetu/3768",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 85
+  },
+  "30fb2190274a692781dae0a3": {
+    "title": "Kyndryl Recruitment 2027 – Technical Support Specialist",
     "company": "@offcampusjobs4u",
     "source": "telegram:offcampusjobs4u",
-    "url": "https://offcampusjobs4u.com/jpmorgan-chase-recruitment-2027-business-management-analyst/",
-    "seen_date": "2026-12-31",
-    "seen_at": "2026-12-31T02:17:13.819011+00:00",
-    "match_score": 40
+    "url": "https://offcampusjobs4u.com/kyndryl-recruitment-2027-technical-support-specialist/",
+    "seen_date": "2027-01-01",
+    "seen_at": "2027-01-01T02:17:37.961161+00:00",
+    "match_score": 45
   },
   "_source_health": {
     "ats": {
-      "raw": 13,
+      "raw": 12,
       "stage1_accepted": 0,
       "passing": 0,
       "consecutive_zeros": 0
     },
     "telegram": {
-      "raw": 65,
-      "stage1_accepted": 65,
-      "passing": 21,
+      "raw": 70,
+      "stage1_accepted": 67,
+      "passing": 19,
       "consecutive_zeros": 0
     },
     "linkedin": {
       "raw": 10,
       "stage1_accepted": 10,
-      "passing": 4,
+      "passing": 1,
       "consecutive_zeros": 0
     }
   }
